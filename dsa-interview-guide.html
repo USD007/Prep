@@ -1,0 +1,2349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA &amp; Python — Interview Coding Round, Visually</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#171A1F; --ink-2:#565A63; --ink-3:#8A8D93;
+  --paper:#F3F2ED; --card:#FCFBF7; --card-2:#F7F5EF;
+  --line:#DDDACF; --line-2:#C6C2B4;
+  --accent:#3B37D6;
+  --accent-soft:#ECEBFA;
+  --gold:#9A6B00;
+  --gold-soft:#F6EED8;
+  --ok:#1C7A46; --ok-soft:#E4F1E8;
+  --bad:#C02B3B; --bad-soft:#FBE7E8;
+  --p1:#2563EB; --p2:#0F766E; --p3:#7C3AED; --p4:#B45309; --p5:#BE123C;
+  --p6:#15803D; --p7:#C0257A; --p8:#0369A1; --p9:#475569; --p10:#9333EA; --p11:#B91C1C; --p12:#4D7C0F;
+  --sec:var(--accent);
+  --maxw:1120px;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --disp:"Space Grotesk",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--body); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+::selection{background:var(--accent);color:#fff}
+a{color:var(--accent);text-decoration:none}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:600;line-height:1.12;letter-spacing:-.01em;margin:0}
+.mono{font-family:var(--mono)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+
+/* ---------- top bar / nav ---------- */
+header.top{position:sticky;top:0;z-index:50;background:rgba(243,242,237,.86);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar{max-width:var(--maxw);margin:0 auto;padding:9px 22px;display:flex;align-items:center;gap:14px}
+.brand{font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.02em;
+  white-space:nowrap;color:var(--ink)}
+.brand b{color:var(--accent)}
+.progress{flex:1;height:3px;background:var(--line);border-radius:2px;overflow:hidden;min-width:40px}
+.progress>i{display:block;height:100%;width:0;background:var(--accent)}
+nav.pills{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:41px;z-index:49}
+.pills-scroll{max-width:var(--maxw);margin:0 auto;padding:8px 22px;display:flex;gap:7px;
+  overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.pills-scroll::-webkit-scrollbar{height:5px}
+.pills-scroll::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:3px}
+.pill{font-family:var(--mono);font-size:11.5px;font-weight:500;white-space:nowrap;
+  padding:5px 11px;border:1px solid var(--line-2);border-radius:20px;color:var(--ink-2);
+  background:var(--card);cursor:pointer;transition:.15s}
+.pill:hover{border-color:var(--ink);color:var(--ink)}
+.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill i{font-style:normal;color:var(--accent);margin-right:5px}
+.pill.on i{color:#fff}
+
+/* ---------- hero ---------- */
+.hero{padding:52px 0 30px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-2);display:flex;align-items:center;gap:9px;margin-bottom:16px}
+.eyebrow .dot{width:7px;height:7px;background:var(--accent);border-radius:50%}
+.hero h1{font-size:clamp(34px,6.4vw,60px);font-weight:700;letter-spacing:-.03em}
+.hero h1 .sub{display:block;color:var(--ink-3);font-weight:500}
+.hero .dek{max-width:660px;margin:18px 0 0;color:var(--ink-2);font-size:17px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;font-family:var(--mono);font-size:11px;color:var(--ink-2)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+/* hero mini-demo: live array scan */
+.herodemo{margin-top:28px;padding:16px;border:1px solid var(--line);border-radius:12px;
+  background:linear-gradient(180deg,var(--card),var(--card-2))}
+.hd-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:12px}
+.hd-row{display:flex;gap:7px;flex-wrap:wrap}
+.hd-box{width:38px;height:38px;border:1.5px solid var(--line-2);border-radius:7px;display:flex;
+  align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:13px;
+  background:#fff;opacity:0;transform:translateY(6px);animation:hdin .4s forwards}
+@keyframes hdin{to{opacity:1;transform:none}}
+.hd-box.hit{animation:hdin .4s forwards, hdpulse 1.1s .6s 2}
+@keyframes hdpulse{0%,100%{box-shadow:0 0 0 0 rgba(28,122,70,0)}50%{box-shadow:0 0 0 6px rgba(28,122,70,.18)}}
+@media (prefers-reduced-motion:reduce){.hd-box{animation:none;opacity:1;transform:none}}
+
+/* ---------- section frame ---------- */
+section.blk{padding:46px 0;border-bottom:1px solid var(--line);scroll-margin-top:88px}
+.sec-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:26px}
+.sec-num{font-family:var(--mono);font-size:12px;font-weight:700;color:#fff;background:var(--sec);
+  padding:5px 9px;border-radius:7px;line-height:1;margin-top:5px;white-space:nowrap}
+.sec-eye{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sec);font-weight:500}
+.sec-head h2{font-size:clamp(22px,3.2vw,32px);margin-top:4px}
+.sec-head .dek{color:var(--ink-2);margin-top:8px;max-width:680px;font-size:15px}
+
+h3.sub{font-size:18px;margin:26px 0 12px;display:flex;align-items:center;gap:9px}
+h3.sub::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--sec);flex:none}
+p{margin:0 0 12px}
+p.lead{color:var(--ink-2)}
+.muted{color:var(--ink-2)}
+strong{font-weight:600}
+code.k{font-family:var(--mono);font-size:.86em;background:var(--card-2);border:1px solid var(--line);
+  padding:1px 6px;border-radius:5px;color:var(--ink)}
+
+/* ---------- grids & cards ---------- */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:820px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 17px}
+.card.tick{border-left:3px solid var(--sec)}
+.card h4{margin-bottom:5px}
+.card p{font-size:14.5px;margin:0}
+.card p+p{margin-top:8px}
+
+/* stat tiles */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 14px}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:20px;color:var(--ink);line-height:1.05}
+.stat .n span{color:var(--sec)}
+.stat .l{font-size:11.5px;color:var(--ink-2);margin-top:6px;line-height:1.35}
+
+/* callouts */
+.call{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:9px;
+  padding:14px 16px;margin:16px 0;background:var(--card)}
+.call .tag{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:6px;display:block}
+.call.key{border-left-color:var(--gold);background:var(--gold-soft)}
+.call.key .tag{color:var(--gold)}
+.call.gotcha{border-left-color:var(--bad);background:var(--bad-soft)}
+.call.gotcha .tag{color:var(--bad)}
+.call p{margin:0;font-size:14.5px}
+.call p+p{margin-top:8px}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;margin:8px 0}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:13.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+thead th{background:var(--card-2);font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-2);font-weight:700}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--card-2)}
+.num{font-family:var(--mono);font-weight:500;white-space:nowrap}
+
+/* diagram frame */
+.fig{border:1px solid var(--line);border-radius:12px;background:var(--card);
+  padding:16px;margin:18px 0;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.fig .cap{font-family:var(--mono);font-size:11px;color:var(--ink-2);margin-top:10px;
+  padding-top:10px;border-top:1px dashed var(--line);letter-spacing:.02em}
+.fig .cap b{color:var(--sec)}
+
+/* MCQ */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 8px;margin:14px 0}
+.q{border-bottom:1px dashed var(--line);padding-bottom:14px;margin-bottom:14px}
+.q:last-of-type{border-bottom:none}
+.q .qn{font-family:var(--mono);font-size:11px;color:var(--sec);font-weight:700;letter-spacing:.05em}
+.q .qt{font-family:var(--disp);font-weight:600;font-size:15px;margin:5px 0 11px}
+.opt{display:block;width:100%;text-align:left;font-family:var(--body);font-size:14px;
+  padding:9px 13px;border:1px solid var(--line-2);border-radius:8px;background:var(--card-2);
+  margin-bottom:7px;cursor:pointer;transition:.13s;color:var(--ink);position:relative}
+.opt:hover{border-color:var(--ink)}
+.opt .mk{font-family:var(--mono);font-weight:700;margin-right:9px;color:var(--ink-2)}
+.opt.correct{background:var(--ok-soft);border-color:var(--ok);color:#0f5c30}
+.opt.correct .mk{color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:#8f1f2b}
+.opt.wrong .mk{color:var(--bad)}
+.opt.lock{cursor:default}
+.expl{font-size:13.5px;color:var(--ink-2);background:var(--card-2);border-radius:8px;padding:10px 13px;
+  margin-top:2px;display:none;border:1px solid var(--line)}
+.expl.show{display:block}
+.expl b{color:var(--ink)}
+
+/* flashcards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.cards{grid-template-columns:1fr}}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:15px;cursor:pointer;
+  min-height:96px;transition:.15s;position:relative}
+.fc:hover{border-color:var(--ink)}
+.fc .ff{font-family:var(--disp);font-weight:600;font-size:14px}
+.fc .hint{font-family:var(--mono);font-size:10px;color:var(--ink-3);position:absolute;bottom:9px;right:12px}
+.fc .fb{font-size:13.5px;color:var(--ink-2);margin-top:9px;display:none}
+.fc.flip .fb{display:block}
+.fc.flip .hint{display:none}
+
+/* footer cheat */
+footer{background:var(--ink);color:#E8E7E2;padding:40px 0 60px}
+footer h3{color:#fff;font-size:20px;margin-bottom:4px}
+footer .sub{font-family:var(--mono);font-size:11px;color:#9a9da3;letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px}
+.cheat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:680px){.cheat{grid-template-columns:1fr}}
+.cheat .c{background:#20242B;border:1px solid #2E333C;border-radius:10px;padding:14px 15px}
+.cheat .c .h{font-family:var(--mono);font-size:11px;color:#8EA2FF;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.cheat .c code{font-family:var(--mono);font-size:12.5px;color:#EDEDEA;display:block;margin:4px 0;line-height:1.5}
+.cheat .c code span{color:#F3C86B}
+.foot-note{font-family:var(--mono);font-size:11px;color:#7c7f86;margin-top:24px;line-height:1.6}
+
+/* misc */
+.divider-lite{height:1px;background:var(--line);margin:26px 0}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* ================= PROBLEM / TRACER ================= */
+.prob{border:1px solid var(--line);border-radius:13px;background:var(--card);margin:18px 0;overflow:hidden}
+.prob-head{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:14px 17px 0}
+.diff{font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 8px;border-radius:5px;letter-spacing:.03em}
+.diff.Easy{background:var(--ok-soft);color:var(--ok)}
+.diff.Medium{background:var(--gold-soft);color:var(--gold)}
+.diff.Hard{background:var(--bad-soft);color:var(--bad)}
+.ptag{font-family:var(--mono);font-size:10.5px;color:var(--sec);background:var(--accent-soft);
+  border-radius:5px;padding:2px 8px}
+.prob-head h4{font-family:var(--disp);font-size:16.5px;flex:1;min-width:140px}
+.bignum{font-family:var(--mono);font-size:11px;color:var(--ink-2);white-space:nowrap}
+.prob-prompt{padding:8px 17px 0;font-size:14px;color:var(--ink)}
+.prob-insight{padding:0 17px 12px;font-size:13.5px;color:var(--ink-2)}
+.prob-insight b{color:var(--sec);font-weight:600}
+
+.trace{border-top:1px solid var(--line);background:var(--card-2)}
+.trace-top{display:flex;flex-wrap:wrap}
+.trace-code{flex:1 1 320px;min-width:280px;background:#20242B;color:#D7D9DE;font-family:var(--mono);
+  font-size:12px;line-height:1.65;padding:12px 0;overflow-x:auto;margin:0;max-height:340px}
+.trace-code .ln{display:block;padding:1px 14px;white-space:pre}
+.trace-code .ln.cur{background:rgba(142,162,255,.16);color:#fff;border-left:3px solid #8EA2FF;padding-left:11px}
+.trace-code .num{display:inline-block;width:20px;color:#565A63;user-select:none}
+.trace-stage-wrap{flex:1 1 320px;min-width:280px;padding:16px 17px;display:flex;flex-direction:column;gap:10px;
+  border-left:1px solid var(--line)}
+@media(max-width:700px){.trace-stage-wrap{border-left:none;border-top:1px solid var(--line)}}
+.trace-stage-area{min-height:88px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.trace-vars{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--mono);font-size:11.5px;min-height:20px}
+.trace-vars span{border:1px solid var(--line-2);background:var(--card);border-radius:6px;padding:2px 7px}
+.trace-vars span b{color:var(--sec);font-weight:700}
+.trace-note{font-size:13px;color:var(--ink);min-height:36px;background:var(--card);border-radius:8px;
+  padding:8px 11px;border:1px solid var(--line);display:flex;align-items:center}
+.trace-ctrl{display:flex;align-items:center;gap:5px;padding:9px 17px;border-top:1px solid var(--line);background:var(--card)}
+.trace-ctrl button{font-family:var(--mono);font-size:13px;border:1px solid var(--line-2);background:var(--card-2);
+  border-radius:6px;width:29px;height:27px;cursor:pointer;color:var(--ink)}
+.trace-ctrl button:hover{border-color:var(--ink)}
+.trace-ctrl button.play{width:33px;color:var(--sec);font-weight:700}
+.trace-cnt{font-family:var(--mono);font-size:10.5px;color:var(--ink-2);margin:0 4px;white-space:nowrap}
+.trace-bar{flex:1;height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-left:4px}
+.trace-bar>i{display:block;height:100%;background:var(--sec);width:0%;transition:width .25s ease}
+
+/* array/stack stage */
+.arow{display:flex;gap:6px;flex-wrap:wrap;position:relative}
+.scol{display:flex;flex-direction:column-reverse;gap:6px;width:52px}
+.abox{width:40px;height:40px;border:1.5px solid var(--line-2);border-radius:7px;display:flex;
+  align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:13px;
+  background:#fff;position:relative;transition:background .25s,border-color .25s,transform .25s;flex:none}
+.abox .idx{position:absolute;top:-16px;left:0;right:0;text-align:center;font-size:8.5px;color:var(--ink-3);font-family:var(--mono)}
+.abox.cur{border-color:var(--sec);background:var(--accent-soft);transform:translateY(-3px)}
+.abox.found{border-color:var(--ok);background:var(--ok-soft)}
+.abox.discard{opacity:.32}
+.abox.window{background:var(--gold-soft);border-color:var(--gold)}
+.abox.cmp{border-color:var(--bad);background:var(--bad-soft)}
+.aptr-layer{position:relative;height:20px}
+.aptr{position:absolute;top:0;font-family:var(--mono);font-size:9.5px;font-weight:700;color:#fff;
+  background:var(--sec);border-radius:4px;padding:1px 5px;transform:translateX(-50%);transition:left .25s ease;white-space:nowrap}
+.stage-extra{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);background:var(--card);
+  border:1px dashed var(--line-2);border-radius:6px;padding:6px 9px}
+
+/* node-link (tree/graph/linked-list) stage */
+.nlsvg{width:100%;height:auto;display:block}
+.nlnode{transition:fill .25s,stroke .25s}
+.nledge{transition:stroke .25s,stroke-width .25s}
+.nl-side{font-family:var(--mono);font-size:11px;color:var(--ink-2);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.nl-side b{color:var(--sec)}
+.nl-chip{border:1px solid var(--line-2);background:var(--card);border-radius:5px;padding:1px 7px}
+
+/* grid2d stage (matrix / dp table) */
+.g2d{border-collapse:collapse;font-family:var(--mono);font-size:12px}
+.g2d td{width:30px;height:30px;text-align:center;border:1px solid var(--line-2);background:#fff;
+  transition:background .25s,border-color .25s}
+.g2d td.hdr{background:var(--card-2);color:var(--ink-2);font-size:10px;border:none}
+.g2d td.cur{background:var(--accent-soft);border-color:var(--sec);font-weight:700}
+.g2d td.filled{background:var(--card-2)}
+.g2d td.dep{outline:2px dashed var(--gold);outline-offset:-2px}
+.g2d td.land{background:var(--ok-soft);color:var(--ok);font-weight:700}
+.g2d td.water{color:var(--ink-3)}
+.g2d td.visited{background:#DCEEE2}
+
+/* recursion-tree stage */
+.rtree{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:12px}
+.rtline{padding:3px 8px;border-radius:5px;background:#fff;border:1px solid var(--line-2);
+  opacity:0;transform:translateX(-6px);animation:rtin .2s forwards}
+@keyframes rtin{to{opacity:1;transform:none}}
+.rtline.rec{border-color:var(--ok);background:var(--ok-soft);color:#0f5c30}
+.rtline.pruned{border-color:var(--bad);background:var(--bad-soft);color:#8f1f2b;text-decoration:line-through}
+.rtline.cur{border-color:var(--sec);background:var(--accent-soft)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="topbar">
+    <div class="brand">DSA&#8202;<b>//</b>&#8202;DEBUGGER · FIELD MANUAL</div>
+    <div class="progress"><i id="prog"></i></div>
+  </div>
+</header>
+
+<nav class="pills">
+  <div class="pills-scroll" id="pills"></div>
+</nav>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span>Coding-round study guide · 12 patterns · step through every iteration</div>
+    <h1>Python + DSA<span class="sub">watch the algorithm think, one step at a time</span></h1>
+    <p class="dek">~38 classic interview problems, each with a live step-through debugger: pointers move, windows slide, stacks push/pop, trees get visited — click through or hit play. Minimal prose, maximum trace.</p>
+    <div class="herodemo">
+      <div class="hd-label">two pointers scanning for a target sum — this is what every trace below looks like</div>
+      <div class="hd-row" id="hdrow"></div>
+    </div>
+    <div class="legend" id="legend"></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<section class="blk reveal" id="overview" style="--sec:var(--ink-2)">
+  <div class="sec-head">
+    <div class="sec-num">00</div>
+    <div>
+      <div class="sec-eye">Map</div>
+      <h2>12 patterns cover ~90% of coding rounds</h2>
+      <p class="dek">Every problem below is an instance of one of these. Learn the pattern, not the problem — recognize the trigger phrase, reach for the tool.</p>
+    </div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 1080 300" font-family="'JetBrains Mono',monospace" role="img" aria-label="Pattern recognition flowchart">
+      <rect x="10" y="120" width="140" height="60" rx="10" fill="var(--accent-soft)" stroke="var(--sec)" stroke-width="1.6"/>
+      <text x="80" y="145" font-size="11" text-anchor="middle" fill="var(--sec)" font-weight="700">PROMPT</text>
+      <text x="80" y="162" font-size="9" text-anchor="middle" fill="#565A63">trigger phrase</text>
+      <line x1="150" y1="150" x2="196" y2="150" stroke="#C6C2B4" stroke-width="1.6"/>
+      <path d="M196 110 L266 150 L196 190 Z" fill="none" stroke="#C6C2B4" stroke-width="1.4"/>
+      <text x="222" y="154" font-size="9" text-anchor="middle" fill="#565A63">match?</text>
+      <g font-size="9.5" fill="#171A1F">
+        <!-- 12 pattern tiles -->
+        <g id="ptiles"></g>
+      </g>
+    </svg>
+    <div class="cap"><b>How to use this page:</b> read the one-line insight, then step the trace forward with ⏩ (or press → ). Try to predict the next state before you click.</div>
+  </div>
+
+  <div class="stats" id="statTiles"></div>
+</section>
+
+<section class="blk reveal" id="arrays-hashing" style="--sec:var(--p1)">
+  <div class="sec-head">
+    <div class="sec-num">01</div>
+    <div>
+      <div class="sec-eye">Pattern 1</div>
+      <h2>Arrays &amp; Hashing</h2>
+      <p class="dek">Recognize it when: pair/sum/count, "seen before", grouping by a signature. Tool: hash map / Counter — trade O(n) space for O(1) lookups.</p>
+    </div>
+  </div>
+  <div class="probs" id="probs-arrays-hashing"></div>
+  <h3 class="sub">Check yourself</h3>
+  <div class="quiz" id="quiz-arrays-hashing"></div>
+</section>
+
+<section class="blk reveal" id="two-pointers" style="--sec:var(--p2)">
+  <div class="sec-head">
+    <div class="sec-num">02</div>
+    <div>
+      <div class="sec-eye">Pattern 2</div>
+      <h2>Two Pointers</h2>
+      <p class="dek">Recognize it when: sorted array, pair/triplet, palindrome. Tool: two indices closing in from both ends (or racing forward) instead of nested loops.</p>
+    </div>
+  </div>
+  <div class="probs" id="probs-two-pointers"></div>
+  <h3 class="sub">Check yourself</h3>
+  <div class="quiz" id="quiz-two-pointers"></div>
+</section>
+
+<section class="blk reveal" id="sliding-window" style="--sec:var(--p3)">
+  <div class="sec-head">
+    <div class="sec-num">03</div>
+    <div>
+      <div class="sec-eye">Pattern 3</div>
+      <h2>Sliding Window</h2>
+      <p class="dek">Recognize it when: longest/shortest sub-array or sub-string, "at most K". Tool: a window [left,right] that only ever grows or shrinks — never restarts.</p>
+    </div>
+  </div>
+  <div class="probs" id="probs-sliding-window"></div>
+  <h3 class="sub">Check yourself</h3>
+  <div class="quiz" id="quiz-sliding-window"></div>
+</section>
+
+<section class="blk reveal" id="stack" style="--sec:var(--p4)">
+  <div class="sec-head">
+    <div class="sec-num">04</div>
+    <div>
+      <div class="sec-eye">Pattern 4</div>
+      <h2>Stack (incl. Monotonic Stack)</h2>
+      <p class="dek">Recognize it when: matching pairs, "valid parentheses", "next greater/warmer element". Tool: LIFO; keep it monotonic to answer next-greater in O(n).</p>
+    </div>
+  </div>
+  <div class="probs" id="probs-stack"></div>
+  <h3 class="sub">Check yourself</h3>
+  <div class="quiz" id="quiz-stack"></div>
+</section>
+
+<section class="blk reveal" id="binary-search" style="--sec:var(--p5)">
+  <div class="sec-head">
+    <div class="sec-num">05</div>
+    <div>
+      <div class="sec-eye">Pattern 5</div>
+      <h2>Binary Search</h2>
+      <p class="dek">Recognize it when: sorted data, or "minimize the max / maximize the min". Tool: halve the search space — on an array, or on the answer itself.</p>
+    </div>
+  </div>
+  <div class="probs" id="probs-binary-search"></div>
+  <h3 class="sub">Check yourself</h3>
+  <div class="quiz" id="quiz-binary-search"></div>
+</section>
+
+<section class="blk reveal" id="linked-list" style="--sec:var(--p6)">
+  <div class="sec-head">
+    <div class="sec-num">06</div>
+    <div>
+      <div class="sec-eye">Pattern 6</div>
+      <h2>Linked List (+ Fast/Slow Pointers)</h2>
+      <p class="dek">Recognize it when: reverse/cycle/middle of a list. Tool: dummy head for edge cases, two pointers at different speeds for cycle/middle detection.</p>
+    </div>
+  </div>
+  <div class="probs" id="probs-linked-list"></div>
+  <h3 class="sub">Check yourself</h3>
+  <div class="quiz" id="quiz-linked-list"></div>
+</section>
+
+<section class="blk reveal" id="trees" style="--sec:var(--p7)">
+  <div class="sec-head">
+    <div class="sec-num">07</div>
+    <div>
+      <div class="sec-eye">Pattern 7</div>
+      <h2>Trees (DFS + BFS)</h2>
+      <p class="dek">Recognize it when: depth/path/level/"validate" on a tree. Tool: DFS (recursion) for path/depth work, BFS (queue) for level-by-level.</p>
+    </div>
+  </div>
+  <div class="probs" id="probs-trees"></div>
+  <h3 class="sub">Check yourself</h3>
+  <div class="quiz" id="quiz-trees"></div>
+</section>
+
+<section class="blk reveal" id="heap" style="--sec:var(--p8)">
+  <div class="sec-head">
+    <div class="sec-num">08</div>
+    <div>
+      <div class="sec-eye">Pattern 8</div>
+      <h2>Heap / Priority Queue</h2>
+      <p class="dek">Recognize it when: "top k / kth largest", "merge k sorted". Tool: a binary heap stored in an array — O(log n) push/pop of the min (or max).</p>
+    </div>
+  </div>
+  <div class="probs" id="probs-heap"></div>
+  <h3 class="sub">Check yourself</h3>
+  <div class="quiz" id="quiz-heap"></div>
+</section>
+
+<section class="blk reveal" id="backtracking" style="--sec:var(--p9)">
+  <div class="sec-head">
+    <div class="sec-num">09</div>
+    <div>
+      <div class="sec-eye">Pattern 9</div>
+      <h2>Backtracking</h2>
+      <p class="dek">Recognize it when: "all subsets/permutations/combinations". Tool: build a partial solution, recurse, then undo (backtrack) before trying the next choice.</p>
+    </div>
+  </div>
+  <div class="probs" id="probs-backtracking"></div>
+  <h3 class="sub">Check yourself</h3>
+  <div class="quiz" id="quiz-backtracking"></div>
+</section>
+
+<section class="blk reveal" id="graphs" style="--sec:var(--p10)">
+  <div class="sec-head">
+    <div class="sec-num">10</div>
+    <div>
+      <div class="sec-eye">Pattern 10</div>
+      <h2>Graphs (DFS / BFS / Topo / Union-Find)</h2>
+      <p class="dek">Recognize it when: grid regions, dependencies, connectivity. Tool: adjacency list + DFS/BFS; topological sort for ordering; union-find for fast "same group?".</p>
+    </div>
+  </div>
+  <div class="probs" id="probs-graphs"></div>
+  <h3 class="sub">Check yourself</h3>
+  <div class="quiz" id="quiz-graphs"></div>
+</section>
+
+<section class="blk reveal" id="dp" style="--sec:var(--p11)">
+  <div class="sec-head">
+    <div class="sec-num">11</div>
+    <div>
+      <div class="sec-eye">Pattern 11</div>
+      <h2>Dynamic Programming</h2>
+      <p class="dek">Recognize it when: "max/min/ways to…", overlapping subproblems. Tool: define a state, write the recurrence, fill it bottom-up (table) or top-down (memo).</p>
+    </div>
+  </div>
+  <div class="probs" id="probs-dp"></div>
+  <h3 class="sub">Check yourself</h3>
+  <div class="quiz" id="quiz-dp"></div>
+</section>
+
+<section class="blk reveal" id="intervals-greedy" style="--sec:var(--p12)">
+  <div class="sec-head">
+    <div class="sec-num">12</div>
+    <div>
+      <div class="sec-eye">Pattern 12</div>
+      <h2>Intervals &amp; Greedy</h2>
+      <p class="dek">Recognize it when: intervals, "can you reach the end", "max sum subarray". Tool: sort + sweep, or a locally-greedy choice that's provably globally optimal.</p>
+    </div>
+  </div>
+  <div class="probs" id="probs-intervals-greedy"></div>
+  <h3 class="sub">Check yourself</h3>
+  <div class="quiz" id="quiz-intervals-greedy"></div>
+</section>
+
+<section class="blk reveal" id="drill" style="--sec:var(--accent)">
+  <div class="sec-head">
+    <div class="sec-num">13</div>
+    <div>
+      <div class="sec-eye">Test Yourself</div>
+      <h2>Pattern-picker — rapid recall</h2>
+      <p class="dek">Tap a card to flip it. The trigger phrase is what an interviewer actually says — train yourself to hear it and reach for the tool instantly.</p>
+    </div>
+  </div>
+  <div class="cards" id="pickerCards"></div>
+
+  <h3 class="sub">Interview-day cheat stats</h3>
+  <div class="stats" id="timeStats"></div>
+
+  <div class="call gotcha" style="margin-top:18px">
+    <span class="tag">Constraints tell you the target complexity</span>
+    <p><code class="k">n ≤ 10⁵</code> → need ≤ O(n log n). <code class="k">n ≤ 20</code> → exponential/backtracking is fine. <code class="k">n ≤ 500</code> → O(n²)/O(n³) likely intended. A working brute force beats an unfinished optimal — get something passing, then improve.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h3>One-screen pattern cheat sheet</h3>
+    <div class="sub">glance here when a new problem lands</div>
+    <div class="cheat" id="cheatGrid"></div>
+    <div class="foot-note">
+      12 patterns, ~38 problems, all runnable Python. Re-run each trace until the next state feels obvious before you click — that's the actual skill being tested in a coding round. Built as a self-contained study artifact — no data leaves this page.
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   SECTION REGISTRY — drives nav pills + legend + overview tiles
+   ========================================================= */
+const SECTIONS=[
+  {id:"overview",n:"00",eye:"Map",v:"--ink-2"},
+  {id:"arrays-hashing",n:"01",eye:"Arrays & Hashing",v:"--p1"},
+  {id:"two-pointers",n:"02",eye:"Two Pointers",v:"--p2"},
+  {id:"sliding-window",n:"03",eye:"Sliding Window",v:"--p3"},
+  {id:"stack",n:"04",eye:"Stack",v:"--p4"},
+  {id:"binary-search",n:"05",eye:"Binary Search",v:"--p5"},
+  {id:"linked-list",n:"06",eye:"Linked List",v:"--p6"},
+  {id:"trees",n:"07",eye:"Trees",v:"--p7"},
+  {id:"heap",n:"08",eye:"Heap",v:"--p8"},
+  {id:"backtracking",n:"09",eye:"Backtracking",v:"--p9"},
+  {id:"graphs",n:"10",eye:"Graphs",v:"--p10"},
+  {id:"dp",n:"11",eye:"DP",v:"--p11"},
+  {id:"intervals-greedy",n:"12",eye:"Intervals & Greedy",v:"--p12"},
+  {id:"drill",n:"13",eye:"Drill",v:"--accent"},
+];
+const pills=document.getElementById('pills');
+SECTIONS.forEach(s=>{
+  const a=document.createElement('a');
+  a.className='pill';a.href='#'+s.id;a.dataset.id=s.id;
+  a.innerHTML='<i>'+s.n+'</i>'+s.eye;
+  pills.appendChild(a);
+});
+const legend=document.getElementById('legend');
+SECTIONS.filter(s=>s.id!=='overview'&&s.id!=='drill').forEach(s=>{
+  const el=document.createElement('span');
+  el.innerHTML='<i style="background:var('+s.v+')"></i>'+s.eye;
+  legend.appendChild(el);
+});
+/* overview svg tiles (12 pattern chips in a wrap layout inside the svg's <g id="ptiles">) */
+(function(){
+  const g=document.getElementById('ptiles');
+  const pats=SECTIONS.filter(s=>s.id!=='overview'&&s.id!=='drill');
+  const cols=4,tw=184,th=34,gx=296,gy=100,padx=8,pady=8;
+  pats.forEach((p,i)=>{
+    const cx=gx+(i%cols)*(tw+padx), cy=gy+Math.floor(i/cols)*(th+pady);
+    const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    rect.setAttribute('x',cx);rect.setAttribute('y',cy);rect.setAttribute('width',tw);rect.setAttribute('height',th);
+    rect.setAttribute('rx',7);rect.setAttribute('fill',`var(${p.v})`);rect.setAttribute('opacity','0.14');
+    rect.setAttribute('stroke',`var(${p.v})`);rect.setAttribute('stroke-width','1.4');
+    g.appendChild(rect);
+    const txt=document.createElementNS('http://www.w3.org/2000/svg','text');
+    txt.setAttribute('x',cx+tw/2);txt.setAttribute('y',cy+th/2+4);txt.setAttribute('text-anchor','middle');
+    txt.setAttribute('font-size','10.5');txt.setAttribute('font-weight','700');txt.setAttribute('fill',`var(${p.v})`);
+    txt.textContent=p.n+' · '+p.eye;
+    g.appendChild(txt);
+  });
+})();
+/* stat tiles under overview */
+document.getElementById('statTiles').innerHTML=[
+  ['12','patterns'],['38','classic problems'],['O(1)→O(2ⁿ)','complexity range drilled'],['1','trick per problem']
+].map(([n,l])=>`<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+
+/* hero mini-demo: two pointers scanning [2,7,11,15] target 9, animated once on load */
+(function(){
+  const row=document.getElementById('hdrow');
+  const arr=[2,7,11,15];
+  arr.forEach((v,i)=>{
+    const b=document.createElement('div');
+    b.className='hd-box'+(i===0||i===1?' hit':'');
+    b.style.animationDelay=(0.15+i*0.12)+'s';
+    b.textContent=v;
+    row.appendChild(b);
+  });
+})();
+
+/* scroll progress */
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+  prog.style.width=p+'%';
+},{passive:true});
+
+function initObservers(){
+  const secEls=[...document.querySelectorAll('section.blk')];
+  const navMap={};document.querySelectorAll('.pill').forEach(p=>navMap[p.dataset.id]=p);
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        document.querySelectorAll('.pill').forEach(p=>p.classList.remove('on'));
+        const id=e.target.id; if(navMap[id])navMap[id].classList.add('on');
+      }
+    });
+  },{rootMargin:"-45% 0px -50% 0px"});
+  secEls.forEach(s=>io.observe(s));
+
+  const ro=new IntersectionObserver(es=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});
+  },{rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+}
+
+/* MCQ + flashcard delegation (shared across whole page) */
+document.addEventListener('click',e=>{
+  const opt=e.target.closest('.opt');
+  if(opt && !opt.classList.contains('lock')){
+    const q=opt.closest('.q');
+    const correct=opt.dataset.c==='1';
+    q.querySelectorAll('.opt').forEach(o=>{
+      o.classList.add('lock');
+      if(o.dataset.c==='1')o.classList.add('correct');
+    });
+    if(!correct)opt.classList.add('wrong');
+    const ex=q.querySelector('.expl'); if(ex)ex.classList.add('show');
+    return;
+  }
+  const fc=e.target.closest('.fc');
+  if(fc){fc.classList.toggle('flip');}
+});
+
+/* =========================================================
+   TRACER ENGINE — generic step-through debugger
+   ========================================================= */
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+const STAGE_RENDERERS = {
+  array: renderArrayStage, stack: renderArrayStage,
+  linkedlist: renderNodeLinkStage, tree: renderNodeLinkStage, graph: renderNodeLinkStage,
+  grid: renderGrid2DStage, dpgrid: renderGrid2DStage,
+  recursion: renderRecursionStage,
+};
+
+function renderArrayStage(el, p, step){
+  const s=step.stage||{};
+  const arr = s.arr || p.init.arr;
+  const vertical = p.stageKind==='stack';
+  const hl = s.highlight||{};
+  const pointers = s.pointers||[];
+  let html = `<div class="${vertical?'scol':'arow'}">`;
+  arr.forEach((v,idx)=>{
+    const cls = hl[idx] ? ' '+hl[idx] : '';
+    const idxLabel = vertical ? (idx===arr.length-1?'top':'') : idx;
+    html += `<div class="abox${cls}">${idxLabel!==''?`<span class="idx">${idxLabel}</span>`:''}${v}</div>`;
+  });
+  html += `</div>`;
+  if(!vertical){
+    html += `<div class="aptr-layer">` + pointers.map(pt=>
+      `<span class="aptr" style="left:${pt.idx*46+20}px">${pt.label}</span>`
+    ).join('') + `</div>`;
+  }
+  if(s.extra) html += `<div class="stage-extra mono">${s.extra}</div>`;
+  el.innerHTML = html;
+}
+
+function renderNodeLinkStage(el, p, step){
+  const s=step.stage||{};
+  const layout=p.init.layout; // {nodes:[{id,x,y,val}], edges:[[a,b]], w,h}
+  const edges = s.edges || layout.edges;
+  const visited=new Set(s.visited||[]);
+  const visiting=new Set(s.visiting||[]);
+  const cur=s.current;
+  let svg = `<svg class="nlsvg" viewBox="0 0 ${layout.w} ${layout.h}">
+    <defs>
+      <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#8A8D93"/>
+      </marker>
+      <marker id="arrowhead-hot" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="var(--sec)"/>
+      </marker>
+    </defs>`;
+  edges.forEach(e=>{
+    const a=e[0], b=e[1], hot=e[2];
+    const na=layout.nodes.find(n=>n.id===a), nb=layout.nodes.find(n=>n.id===b);
+    if(!na||!nb) return;
+    const dx=nb.x-na.x, dy=nb.y-na.y, len=Math.sqrt(dx*dx+dy*dy)||1;
+    const x1=na.x+dx/len*20, y1=na.y+dy/len*20, x2=nb.x-dx/len*22, y2=nb.y-dy/len*22;
+    svg += `<line class="nledge" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"
+      stroke="${hot?'var(--sec)':'#8A8D93'}" stroke-width="${hot?3:1.6}"
+      marker-end="url(#${hot?'arrowhead-hot':'arrowhead'})"/>`;
+  });
+  layout.nodes.forEach(n=>{
+    let fill='#fff', stroke='#C6C2B4';
+    if(visiting.has(n.id)){fill='var(--gold-soft)';stroke='var(--gold)';}
+    if(visited.has(n.id)){fill='var(--ok-soft)';stroke='var(--ok)';}
+    if(cur===n.id){fill='var(--accent-soft)';stroke='var(--sec)';}
+    if(n.val===null){ // sentinel/null node
+      svg += `<text x="${n.x}" y="${n.y+4}" text-anchor="middle" font-size="11" font-family="'JetBrains Mono',monospace" fill="var(--ink-3)">${n.id}</text>`;
+      return;
+    }
+    svg += `<circle class="nlnode" cx="${n.x}" cy="${n.y}" r="18" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+    svg += `<text x="${n.x}" y="${n.y+4}" text-anchor="middle" font-size="12" font-family="'JetBrains Mono',monospace" fill="var(--ink)">${n.val}</text>`;
+  });
+  (s.nodeLabels||[]).forEach(nl=>{
+    const n=layout.nodes.find(x=>x.id===nl.id); if(!n) return;
+    svg += `<rect x="${n.x-15}" y="${n.y-40}" width="30" height="16" rx="4" fill="var(--sec)"/>
+      <text x="${n.x}" y="${n.y-28}" text-anchor="middle" font-size="9.5" font-weight="700" font-family="'JetBrains Mono',monospace" fill="#fff">${nl.label}</text>`;
+  });
+  svg += `</svg>`;
+  let side = '';
+  if(s.side){
+    side = `<div class="nl-side"><b>${s.side.label}</b>` + s.side.items.map(v=>`<span class="nl-chip">${v}</span>`).join('') + `</div>`;
+  }
+  el.innerHTML = svg + side;
+}
+
+function renderGrid2DStage(el, p, step){
+  const s=step.stage||{};
+  const grid = s.grid || p.init.grid; // 2D array of display values
+  const rowLabels = p.init.rowLabels, colLabels = p.init.colLabels;
+  const cur = s.current; // [r,c]
+  const cls = s.cellClass || {}; // key "r,c" -> class string
+  let html = `<table class="g2d"><tbody>`;
+  if(colLabels){
+    html += `<tr><td class="hdr"></td>`+colLabels.map(c=>`<td class="hdr">${c}</td>`).join('')+`</tr>`;
+  }
+  grid.forEach((row,r)=>{
+    html += `<tr>`;
+    if(rowLabels) html += `<td class="hdr">${rowLabels[r]}</td>`;
+    row.forEach((v,c)=>{
+      let c2 = cls[r+','+c] || '';
+      if(cur && cur[0]===r && cur[1]===c) c2 += ' cur';
+      html += `<td class="${c2.trim()}">${v===null?'':v}</td>`;
+    });
+    html += `</tr>`;
+  });
+  html += `</tbody></table>`;
+  el.innerHTML = html;
+}
+
+function renderRecursionStage(el, p, step){
+  const s=step.stage||{};
+  const path = s.path||[]; // [{text,cls}]
+  let html = `<div class="rtree">` + path.map((pt,i)=>
+    `<div class="rtline ${pt.cls||''}" style="margin-left:${i*16}px">${'depth '+i+': '}${pt.text}</div>`
+  ).join('') + `</div>`;
+  if(!path.length) html = `<div class="rtree"><div class="rtline">path = [] (top level)</div></div>`;
+  if(s.side){
+    html += `<div class="nl-side"><b>${s.side.label}</b>` + s.side.items.map(v=>`<span class="nl-chip">${v}</span>`).join('') + `</div>`;
+  }
+  el.innerHTML = html;
+}
+
+class Tracer{
+  constructor(root, p){
+    this.root=root; this.p=p; this.i=0; this.playing=null;
+    this.codeEl=root.querySelector('.trace-code');
+    this.stageEl=root.querySelector('.trace-stage-area');
+    this.varsEl=root.querySelector('.trace-vars');
+    this.noteEl=root.querySelector('.trace-note');
+    this.cntEl=root.querySelector('.trace-cnt');
+    this.barEl=root.querySelector('.trace-bar>i');
+    this.renderCode();
+    this.bindControls();
+    this.show(0);
+  }
+  renderCode(){
+    this.codeEl.innerHTML = this.p.code.split('\n').map((l,idx)=>
+      `<span class="ln" data-l="${idx+1}"><span class="num">${idx+1}</span>${escapeHtml(l)}</span>`
+    ).join('');
+  }
+  show(i){
+    this.i = Math.max(0, Math.min(this.p.steps.length-1, i));
+    const step=this.p.steps[this.i];
+    this.codeEl.querySelectorAll('.ln').forEach(l=>l.classList.toggle('cur', +l.dataset.l===step.line));
+    const curLn=this.codeEl.querySelector('.ln.cur');
+    if(curLn) curLn.scrollIntoView({block:'nearest'});
+    this.varsEl.innerHTML = Object.entries(step.vars||{}).map(([k,v])=>`<span><b>${k}</b>=${v}</span>`).join('');
+    this.noteEl.textContent = step.note||'';
+    this.cntEl.textContent = (this.i+1)+' / '+this.p.steps.length;
+    this.barEl.style.width = ((this.i+1)/this.p.steps.length*100)+'%';
+    STAGE_RENDERERS[this.p.stageKind](this.stageEl, this.p, step);
+  }
+  bindControls(){
+    this.root.querySelectorAll('.trace-ctrl button').forEach(b=>{
+      b.addEventListener('click',()=>{
+        const act=b.dataset.act;
+        if(act==='first') this.show(0);
+        if(act==='prev') this.show(this.i-1);
+        if(act==='next') this.show(this.i+1);
+        if(act==='last') this.show(this.p.steps.length-1);
+        if(act==='play') this.togglePlay(b);
+      });
+    });
+    this.root.setAttribute('tabindex','0');
+    this.root.addEventListener('keydown',e=>{
+      if(e.key==='ArrowRight'){this.show(this.i+1);e.preventDefault();}
+      if(e.key==='ArrowLeft'){this.show(this.i-1);e.preventDefault();}
+    });
+  }
+  togglePlay(btn){
+    if(this.playing){clearInterval(this.playing);this.playing=null;btn.textContent='▶';return;}
+    btn.textContent='⏸';
+    this.playing=setInterval(()=>{
+      if(this.i>=this.p.steps.length-1){clearInterval(this.playing);this.playing=null;btn.textContent='▶';return;}
+      this.show(this.i+1);
+    },900);
+  }
+}
+
+function buildProblemCard(p){
+  const wrap=document.createElement('div');
+  wrap.className='prob'; wrap.id='p-'+p.id;
+  wrap.innerHTML=`
+    <div class="prob-head">
+      <span class="diff ${p.difficulty}">${p.difficulty}</span>
+      <span class="ptag">${p.tag}</span>
+      <h4>${p.title}</h4>
+      <span class="bignum mono">${p.big}</span>
+    </div>
+    <p class="prob-prompt">${p.prompt}</p>
+    <p class="prob-insight"><b>Insight —</b> ${p.insight}</p>
+    <div class="trace">
+      <div class="trace-top">
+        <pre class="trace-code"></pre>
+        <div class="trace-stage-wrap">
+          <div class="trace-stage-area"></div>
+          <div class="trace-vars"></div>
+          <div class="trace-note"></div>
+        </div>
+      </div>
+      <div class="trace-ctrl">
+        <button data-act="first" title="First step">⏮</button>
+        <button data-act="prev" title="Previous">⏪</button>
+        <button data-act="play" class="play" title="Autoplay">▶</button>
+        <button data-act="next" title="Next">⏩</button>
+        <button data-act="last" title="Last step">⏭</button>
+        <span class="trace-cnt">1 / 1</span>
+        <div class="trace-bar"><i></i></div>
+      </div>
+    </div>`;
+  return wrap;
+}
+
+function mountProblems(PROBLEMS){
+  const byPattern={};
+  PROBLEMS.forEach(p=>{(byPattern[p.pattern]=byPattern[p.pattern]||[]).push(p);});
+  Object.keys(byPattern).forEach(pattern=>{
+    const host=document.getElementById('probs-'+pattern);
+    if(!host) return;
+    byPattern[pattern].forEach(p=>{
+      const card=buildProblemCard(p);
+      host.appendChild(card);
+      new Tracer(card.querySelector('.trace'), p);
+    });
+  });
+}
+
+/* sections/DOM exist above; wire nav/reveal observers now */
+initObservers();
+</script>
+<script>
+/* =========================================================
+   QUIZ / FLASHCARD / CHEAT-SHEET MOUNTING (data-driven, same
+   visual language as the .quiz/.fc/.cheat CSS above)
+   ========================================================= */
+function mountQuizzes(QUIZZES){
+  Object.keys(QUIZZES).forEach(pattern=>{
+    const host=document.getElementById('quiz-'+pattern);
+    if(!host) return;
+    host.innerHTML = QUIZZES[pattern].map((q,i)=>`
+      <div class="q">
+        <div class="qn">Q${i+1} · ${q.tag}</div>
+        <div class="qt">${q.qt}</div>
+        ${q.opts.map((o,oi)=>`<button class="opt" data-c="${o.c?1:0}"><span class="mk">${String.fromCharCode(65+oi)}</span>${o.t}</button>`).join('')}
+        <div class="expl"><b>${String.fromCharCode(65+q.opts.findIndex(o=>o.c))}.</b> ${q.expl}</div>
+      </div>`).join('');
+  });
+}
+function mountPickerCards(cards){
+  document.getElementById('pickerCards').innerHTML = cards.map(c=>
+    `<div class="fc"><div class="ff">${c.f}</div><div class="hint">tap</div><div class="fb">${c.b}</div></div>`
+  ).join('');
+}
+function mountTimeStats(stats){
+  document.getElementById('timeStats').innerHTML = stats.map(([n,l])=>
+    `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`
+  ).join('');
+}
+function mountCheat(groups){
+  document.getElementById('cheatGrid').innerHTML = groups.map(g=>`
+    <div class="c">
+      <div class="h">${g.h}</div>
+      ${g.lines.map(l=>`<code>${l}</code>`).join('')}
+    </div>`).join('');
+}
+
+/* =========================================================
+   PROBLEM DATA — one object per problem, grouped by pattern id
+   ========================================================= */
+const PROBLEMS = [];
+const QUIZZES = {};
+
+/* ---------- 01 Arrays & Hashing ---------- */
+PROBLEMS.push({
+  id:'two-sum', pattern:'arrays-hashing', title:'Two Sum', difficulty:'Easy', tag:'warm-up',
+  big:'O(n) · O(n)',
+  prompt:'Given <code class="k">nums</code> and <code class="k">target</code>, return indices of the two numbers that add to target. Exactly one solution.',
+  insight:'For each x, its partner is target−x. Keep a map value→index; check before you store.',
+  stageKind:'array', init:{arr:[2,7,11,15]},
+  code:`def two_sum(nums, target):
+    seen = {}
+    for i, x in enumerate(nums):
+        if target - x in seen:
+            return [seen[target - x], i]
+        seen[x] = i
+    return []`,
+  steps:[
+    {line:2, vars:{nums:'[2,7,11,15]',target:9,seen:'{}'}, note:'Start with an empty map.', stage:{highlight:{}}},
+    {line:3, vars:{i:0,x:2,seen:'{}'}, note:'i=0, x=2. Need partner 9−2=7 — not in seen yet.', stage:{pointers:[{idx:0,label:'i'}],highlight:{0:'cur'}}},
+    {line:6, vars:{i:0,x:2,seen:'{}'}, note:'7 not found → store 2:0 in seen.', stage:{pointers:[{idx:0,label:'i'}],highlight:{0:'cur'},extra:'seen = {2: 0}'}},
+    {line:3, vars:{i:1,x:7,seen:'{2:0}'}, note:'i=1, x=7. Need partner 9−7=2 — check seen.', stage:{pointers:[{idx:1,label:'i'}],highlight:{1:'cur'},extra:'seen = {2: 0}'}},
+    {line:4, vars:{i:1,x:7,'target-x':2,seen:'{2:0}'}, note:'2 IS in seen at index 0 → hit!', stage:{pointers:[{idx:1,label:'i'}],highlight:{0:'found',1:'cur'},extra:'seen = {2: 0}'}},
+    {line:5, vars:{return:'[0, 1]'}, note:'Return [0, 1]. Done in one pass — O(n) time, O(n) space.', stage:{highlight:{0:'found',1:'found'}}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'group-anagrams', pattern:'arrays-hashing', title:'Group Anagrams', difficulty:'Medium', tag:'canonical key',
+  big:'O(n·k log k) · O(n·k)',
+  prompt:'Group words that are anagrams of each other.',
+  insight:'Anagrams share the same sorted-letters signature — use that as the dict key.',
+  stageKind:'array', init:{arr:['eat','tea','tan','ate','nat','bat']},
+  code:`def group_anagrams(words):
+    groups = defaultdict(list)
+    for w in words:
+        key = "".join(sorted(w))
+        groups[key].append(w)
+    return list(groups.values())`,
+  steps:[
+    {line:4, vars:{w:'"eat"',key:'"aet"'}, note:'"eat" sorted → "aet". New bucket.', stage:{highlight:{0:'cur'},extra:'groups = {aet: [eat]}'}},
+    {line:4, vars:{w:'"tea"',key:'"aet"'}, note:'"tea" also sorts to "aet" → same bucket as eat.', stage:{highlight:{1:'cur',0:'found'},extra:'groups = {aet: [eat, tea]}'}},
+    {line:4, vars:{w:'"tan"',key:'"ant"'}, note:'"tan" sorts to "ant" → a new bucket.', stage:{highlight:{2:'cur'},extra:'groups = {aet: [eat, tea], ant: [tan]}'}},
+    {line:4, vars:{w:'"ate"',key:'"aet"'}, note:'"ate" sorts to "aet" → joins the eat/tea bucket.', stage:{highlight:{3:'cur',0:'found',1:'found'},extra:'groups = {aet: [eat, tea, ate], ant: [tan]}'}},
+    {line:4, vars:{w:'"nat"',key:'"ant"'}, note:'"nat" sorts to "ant" → joins the tan bucket.', stage:{highlight:{4:'cur',2:'found'},extra:'groups = {aet: […], ant: [tan, nat]}'}},
+    {line:4, vars:{w:'"bat"',key:'"abt"'}, note:'"bat" sorts to "abt" → its own bucket.', stage:{highlight:{5:'cur'},extra:'groups = {aet: […], ant: […], abt: [bat]}'}},
+    {line:6, vars:{result:'[[eat,tea,ate],[tan,nat],[bat]]'}, note:'Return the 3 buckets as lists.', stage:{highlight:{0:'found',1:'found',2:'found',3:'found',4:'found',5:'found'}}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'top-k-frequent', pattern:'arrays-hashing', title:'Top K Frequent Elements', difficulty:'Medium', tag:'bucket sort',
+  big:'O(n) · O(n)',
+  prompt:'Return the k most frequent elements. <code class="k">nums=[1,1,1,2,2,3], k=2</code>.',
+  insight:'Count frequencies, then bucket values by frequency (index = freq) — no O(n log n) sort needed.',
+  stageKind:'array', init:{arr:[1,1,1,2,2,3]},
+  code:`def top_k_frequent(nums, k):
+    counts = Counter(nums)
+    buckets = [[] for _ in range(len(nums)+1)]
+    for val, freq in counts.items():
+        buckets[freq].append(val)
+    res = []
+    for freq in range(len(buckets)-1, 0, -1):
+        for val in buckets[freq]:
+            res.append(val)
+            if len(res) == k:
+                return res
+    return res`,
+  steps:[
+    {line:2, vars:{nums:'[1,1,1,2,2,3]'}, note:'Count frequencies: 1→3, 2→2, 3→1.', stage:{arr:[1,1,1,2,2,3],highlight:{},extra:'counts = {1: 3, 2: 2, 3: 1}'}},
+    {line:5, vars:{val:1,freq:3}, note:'Drop 1 into buckets[3] — the bucket index IS its frequency.', stage:{arr:[1,1,1,2,2,3],highlight:{0:'cur',1:'cur',2:'cur'},extra:'buckets[3] = [1]'}},
+    {line:5, vars:{val:2,freq:2}, note:'Drop 2 into buckets[2].', stage:{arr:[1,1,1,2,2,3],highlight:{3:'cur',4:'cur'},extra:'buckets[2] = [2]   buckets[3] = [1]'}},
+    {line:5, vars:{val:3,freq:1}, note:'Drop 3 into buckets[1].', stage:{arr:[1,1,1,2,2,3],highlight:{5:'cur'},extra:'buckets[1]=[3]  buckets[2]=[2]  buckets[3]=[1]'}},
+    {line:9, vars:{freq:3,res:'[]'}, note:'Scan buckets highest→lowest freq. buckets[3]=[1] → res=[1].', stage:{arr:[1],highlight:{0:'found'},extra:'k=2, len(res)=1 — keep going'}},
+    {line:9, vars:{freq:2,res:'[1]'}, note:'buckets[2]=[2] → res=[1,2]. len(res)==k → return.', stage:{arr:[1,2],highlight:{0:'found',1:'found'},extra:'return [1, 2]'}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'product-except-self', pattern:'arrays-hashing', title:'Product of Array Except Self', difficulty:'Medium', tag:'prefix × suffix',
+  big:'O(n) · O(1) extra',
+  prompt:'Return an array where each element is the product of all other elements. No division allowed.',
+  insight:'One forward pass builds prefix products, one backward pass multiplies in suffix products.',
+  stageKind:'array', init:{arr:[1,1,1,1]},
+  code:`def product_except_self(nums):
+    n = len(nums)
+    res = [1] * n
+    prefix = 1
+    for i in range(n):
+        res[i] = prefix
+        prefix *= nums[i]
+    suffix = 1
+    for i in range(n-1, -1, -1):
+        res[i] *= suffix
+        suffix *= nums[i]
+    return res`,
+  steps:[
+    {line:4, vars:{nums:'[1,2,3,4]',res:'[1,1,1,1]',prefix:1}, note:'res starts all 1s; prefix = product of everything before i.', stage:{arr:[1,1,1,1],highlight:{}}},
+    {line:6, vars:{i:0,prefix:1}, note:'res[0] = prefix (1) — nothing comes before index 0.', stage:{arr:[1,1,1,1],pointers:[{idx:0,label:'i'}],highlight:{0:'cur'}}},
+    {line:7, vars:{i:0,prefix:1}, note:'prefix *= nums[0] → prefix becomes 1.', stage:{arr:[1,1,1,1],pointers:[{idx:0,label:'i'}],highlight:{0:'cur'},extra:'prefix = 1'}},
+    {line:6, vars:{i:2,prefix:2}, note:'…forward pass continues… res[2] = prefix (2).', stage:{arr:[1,1,2,1],pointers:[{idx:2,label:'i'}],highlight:{2:'cur'}}},
+    {line:6, vars:{i:3,prefix:6}, note:'res[3] = prefix (6). Forward pass done: res=[1,1,2,6].', stage:{arr:[1,1,2,6],pointers:[{idx:3,label:'i'}],highlight:{3:'cur'}}},
+    {line:10, vars:{i:3,suffix:1}, note:'Backward pass starts: res[3] *= suffix (1) → stays 6.', stage:{arr:[1,1,2,6],pointers:[{idx:3,label:'i'}],highlight:{3:'cur'}}},
+    {line:11, vars:{i:3,suffix:4}, note:'suffix *= nums[3] → suffix becomes 4.', stage:{arr:[1,1,2,6],pointers:[{idx:3,label:'i'}],highlight:{3:'cur'},extra:'suffix = 4'}},
+    {line:10, vars:{i:1,suffix:12}, note:'…continues… res[1] *= suffix(12) → 1×12=12.', stage:{arr:[1,12,8,6],pointers:[{idx:1,label:'i'}],highlight:{1:'cur'}}},
+    {line:10, vars:{i:0,suffix:24}, note:'res[0] *= suffix(24) → 1×24=24. Final answer, no division used.', stage:{arr:[24,12,8,6],pointers:[{idx:0,label:'i'}],highlight:{0:'found',1:'found',2:'found',3:'found'}}},
+  ]
+});
+
+QUIZZES['arrays-hashing'] = [
+  {tag:'Recognition', qt:'A prompt says "return indices of two numbers that sum to target." What\'s the tell?', opts:[
+    {t:'"pair / sum / seen before" → hash map',c:1},{t:'"sorted array" → two pointers',c:0},
+    {t:'"top k" → heap',c:0},{t:'"all combinations" → backtracking',c:0}],
+    expl:'Pair/sum/count/"have I seen this" is the hash-map signal — trade O(n) space for O(1) lookups.'},
+  {tag:'Complexity', qt:'Two Sum with a hash map runs in what time?', opts:[
+    {t:'O(n²) — check every pair',c:0},{t:'O(n log n) — sort first',c:0},
+    {t:'O(n) — one pass, O(1) lookups',c:1},{t:'O(1) — constant time',c:0}],
+    expl:'Each element is visited once; hash map lookup/insert is O(1) average → O(n) total.'},
+  {tag:'Design', qt:'Group Anagrams: why sort each word for the dict key?', opts:[
+    {t:'Sorting makes the words shorter',c:0},
+    {t:'Anagrams share the same letters, so their sorted form is identical — a canonical signature',c:1},
+    {t:'It\'s required by defaultdict',c:0},{t:'To satisfy alphabetical output order',c:0}],
+    expl:'Sorting (or a 26-length count vector) turns "different-looking but same-letters" words into one identical, hashable key.'},
+];
+
+/* ---------- 02 Two Pointers ---------- */
+PROBLEMS.push({
+  id:'valid-palindrome', pattern:'two-pointers', title:'Valid Palindrome', difficulty:'Easy', tag:'close-in pointers',
+  big:'O(n) · O(n)',
+  prompt:'Check if a string reads the same forwards and backwards, ignoring case and non-alphanumerics.',
+  insight:'Clean the string once, then close two pointers in from both ends — any mismatch fails fast.',
+  stageKind:'array', init:{arr:['r','a','c','e','c','a','r']},
+  code:`def is_palindrome(s):
+    s = [c.lower() for c in s if c.isalnum()]
+    l, r = 0, len(s) - 1
+    while l < r:
+        if s[l] != s[r]:
+            return False
+        l += 1
+        r -= 1
+    return True`,
+  steps:[
+    {line:3, vars:{s:'"racecar"',l:0,r:6}, note:'Two pointers start at both ends.', stage:{pointers:[{idx:0,label:'l'},{idx:6,label:'r'}],highlight:{0:'cur',6:'cur'}}},
+    {line:5, vars:{'s[l]':'r','s[r]':'r'}, note:'r == r → match. Keep closing in.', stage:{pointers:[{idx:0,label:'l'},{idx:6,label:'r'}],highlight:{0:'found',6:'found'}}},
+    {line:8, vars:{l:1,r:5}, note:'l += 1, r -= 1 → l=1, r=5.', stage:{pointers:[{idx:1,label:'l'},{idx:5,label:'r'}],highlight:{1:'cur',5:'cur'}}},
+    {line:5, vars:{'s[l]':'a','s[r]':'a'}, note:'a == a → match.', stage:{pointers:[{idx:1,label:'l'},{idx:5,label:'r'}],highlight:{1:'found',5:'found'}}},
+    {line:8, vars:{l:2,r:4}, note:'l=2, r=4.', stage:{pointers:[{idx:2,label:'l'},{idx:4,label:'r'}],highlight:{2:'cur',4:'cur'}}},
+    {line:5, vars:{'s[l]':'c','s[r]':'c'}, note:'c == c → match.', stage:{pointers:[{idx:2,label:'l'},{idx:4,label:'r'}],highlight:{2:'found',4:'found'}}},
+    {line:4, vars:{l:3,r:3}, note:'l == r now → loop condition l<r is false. Every pair matched.', stage:{pointers:[{idx:3,label:'l/r'}],highlight:{3:'found'}}},
+    {line:9, vars:{}, note:'Return True — it\'s a palindrome.', stage:{highlight:{0:'found',1:'found',2:'found',3:'found',4:'found',5:'found',6:'found'}}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'3sum', pattern:'two-pointers', title:'3Sum', difficulty:'Medium', tag:'the canonical one',
+  big:'O(n²) · O(n) (sort)',
+  prompt:'Find all unique triplets in nums that sum to 0.',
+  insight:'Sort first (dupes become adjacent), fix one number, then two-pointer the rest for a pair.',
+  stageKind:'array', init:{arr:[-4,-1,-1,0,1,2]},
+  code:`def three_sum(nums):
+    nums.sort()
+    res = []
+    for i in range(len(nums) - 2):
+        if i > 0 and nums[i] == nums[i-1]:
+            continue
+        l, r = i + 1, len(nums) - 1
+        while l < r:
+            s = nums[i] + nums[l] + nums[r]
+            if s < 0:
+                l += 1
+            elif s > 0:
+                r -= 1
+            else:
+                res.append([nums[i], nums[l], nums[r]])
+                l += 1
+                r -= 1
+    return res`,
+  steps:[
+    {line:2, vars:{nums:'[-1,0,1,2,-1,-4]'}, note:'Sort first: [-4,-1,-1,0,1,2]. Duplicates now sit next to each other.', stage:{highlight:{}}},
+    {line:6, vars:{i:0,'nums[i]':-4}, note:'i=0 fixes -4. l=1, r=5 hunt for a pair summing to +4.', stage:{pointers:[{idx:0,label:'i'},{idx:1,label:'l'},{idx:5,label:'r'}],highlight:{0:'cur'}}},
+    {line:9, vars:{l:1,r:5,sum:-3}, note:'sum = -4-1+2 = -3 < 0 → need a bigger sum, move l right.', stage:{pointers:[{idx:0,label:'i'},{idx:1,label:'l'},{idx:5,label:'r'}],highlight:{0:'cur',1:'cmp',5:'cmp'}}},
+    {line:9, vars:{l:4,r:5,sum:-1}, note:'…l keeps advancing… at l=4: sum=-4+1+2=-1, still <0. l meets r — no triplet for i=0.', stage:{pointers:[{idx:0,label:'i'},{idx:4,label:'l'},{idx:5,label:'r'}],highlight:{0:'cur',4:'cmp',5:'cmp'}}},
+    {line:6, vars:{i:1,'nums[i]':-1}, note:'i=1 fixes -1. l=2, r=5.', stage:{pointers:[{idx:1,label:'i'},{idx:2,label:'l'},{idx:5,label:'r'}],highlight:{1:'cur'}}},
+    {line:14, vars:{l:2,r:5,sum:0}, note:'-1 + -1 + 2 = 0 → found [-1,-1,2]! Move both pointers inward.', stage:{pointers:[{idx:1,label:'i'},{idx:2,label:'l'},{idx:5,label:'r'}],highlight:{1:'cur',2:'found',5:'found'},extra:'res = [[-1,-1,2]]'}},
+    {line:14, vars:{l:3,r:4,sum:0}, note:'l=3, r=4: -1+0+1=0 → found [-1,0,1] too!', stage:{pointers:[{idx:1,label:'i'},{idx:3,label:'l'},{idx:4,label:'r'}],highlight:{1:'cur',3:'found',4:'found'},extra:'res = [[-1,-1,2], [-1,0,1]]'}},
+    {line:5, vars:{i:2}, note:'i=2: nums[2] == nums[1] (-1 == -1) → skip. Prevents duplicate triplets.', stage:{highlight:{2:'discard'}}},
+    {line:16, vars:{res:'[[-1,-1,2],[-1,0,1]]'}, note:'i=3 (value 0) finds nothing new. Return the 2 unique triplets.', stage:{highlight:{0:'found',1:'found',2:'found',3:'found',4:'found',5:'found'}}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'container-water', pattern:'two-pointers', title:'Container With Most Water', difficulty:'Medium', tag:'greedy pointer move',
+  big:'O(n) · O(1)',
+  prompt:'Lines at heights[i] form a container with the x-axis. Maximize the water area between two lines.',
+  insight:'Start widest (both ends). Area is capped by the shorter line — always move the shorter pointer inward.',
+  stageKind:'array', init:{arr:[1,8,6,2,5,4,8,3,7]},
+  code:`def max_area(height):
+    l, r = 0, len(height) - 1
+    best = 0
+    while l < r:
+        h = min(height[l], height[r])
+        best = max(best, h * (r - l))
+        if height[l] < height[r]:
+            l += 1
+        else:
+            r -= 1
+    return best`,
+  steps:[
+    {line:3, vars:{l:0,r:8,best:0}, note:'Pointers start at both ends — width is maximal, so we only ever move inward.', stage:{pointers:[{idx:0,label:'l'},{idx:8,label:'r'}],highlight:{0:'cur',8:'cur'}}},
+    {line:6, vars:{h:1,area:8,best:8}, note:'h = min(1,7) = 1. area = 1×8 = 8. best=8.', stage:{pointers:[{idx:0,label:'l'},{idx:8,label:'r'}],highlight:{0:'cmp',8:'cmp'},extra:'best = 8'}},
+    {line:7, vars:{'height[l]':1,'height[r]':7}, note:'height[l] < height[r] → l is the bottleneck, move it right.', stage:{pointers:[{idx:0,label:'l'},{idx:8,label:'r'}],highlight:{0:'discard'}}},
+    {line:6, vars:{l:1,r:8,h:7,area:49,best:49}, note:'l=1: h=min(8,7)=7, area=7×7=49 → new best!', stage:{pointers:[{idx:1,label:'l'},{idx:8,label:'r'}],highlight:{1:'cmp',8:'cmp'},extra:'best = 49'}},
+    {line:9, vars:{'height[l]':8,'height[r]':7}, note:'height[l] ≥ height[r] now → move r left instead.', stage:{pointers:[{idx:1,label:'l'},{idx:8,label:'r'}],highlight:{8:'discard'}}},
+    {line:6, vars:{l:1,r:6,h:8,area:40}, note:'…r keeps sliding in… at r=6: area=8×5=40 — doesn\'t beat 49.', stage:{pointers:[{idx:1,label:'l'},{idx:6,label:'r'}],highlight:{1:'cmp',6:'cmp'}}},
+    {line:11, vars:{best:49}, note:'Pointers keep converging; nothing beats 49. Return 49.', stage:{highlight:{1:'found',8:'found'}}},
+  ]
+});
+
+QUIZZES['two-pointers'] = [
+  {tag:'Recognition', qt:'Which prompt phrase signals two pointers over a hash map?', opts:[
+    {t:'"return indices of a pair that sums to target" (unsorted)',c:0},
+    {t:'"sorted array, find a pair/triplet, or check a palindrome"',c:1},
+    {t:'"top k frequent elements"',c:0},{t:'"all subsets"',c:0}],
+    expl:'Two pointers needs order (sorted, or a palindrome\'s mirror symmetry) to safely discard one side each step.'},
+  {tag:'3Sum', qt:'Why sort the array before the two-pointer sweep in 3Sum?', opts:[
+    {t:'Sorting is required by Python lists',c:0},
+    {t:'It groups duplicates together (easy dedup) and makes the two-pointer sum logic directional (sum too low → move left pointer right)',c:1},
+    {t:'It reduces the algorithm to O(1)',c:0},{t:'It\'s not necessary, just a style choice',c:0}],
+    expl:'Order lets you reason "sum too small → increase it by moving l right" — that only works on sorted data, and it makes duplicate-skipping a simple adjacent check.'},
+  {tag:'Container With Most Water', qt:'At each step, why move the pointer at the SHORTER line, never the taller one?', opts:[
+    {t:'It\'s arbitrary — either pointer works equally well',c:0},
+    {t:'The shorter line caps the area; moving the taller one can only shrink width while the cap stays the same or gets worse — provably never improves the answer',c:1},
+    {t:'Moving the taller line is faster',c:0},{t:'Because the array is sorted',c:0}],
+    expl:'Area = min(heights) × width. Keeping the taller line and shrinking width can\'t help; only moving the shorter line has a chance to find a taller replacement.'},
+];
+
+/* ---------- 03 Sliding Window ---------- */
+PROBLEMS.push({
+  id:'best-time-stock', pattern:'sliding-window', title:'Best Time to Buy & Sell Stock', difficulty:'Easy', tag:'min-tracking window',
+  big:'O(n) · O(1)',
+  prompt:'One buy, one sell, in order. Maximize profit from <code class="k">prices=[7,1,5,3,6,4]</code>.',
+  insight:'Track the lowest price seen so far; at each day, check the profit if you sold today.',
+  stageKind:'array', init:{arr:[7,1,5,3,6,4]},
+  code:`def max_profit(prices):
+    min_price = float('inf')
+    best = 0
+    for p in prices:
+        if p < min_price:
+            min_price = p
+        else:
+            best = max(best, p - min_price)
+    return best`,
+  steps:[
+    {line:2, vars:{min_price:'inf',best:0}, note:'Track the lowest price so far; best = max profit if sold today.', stage:{highlight:{}}},
+    {line:6, vars:{p:7}, note:'p=7 < inf → new min_price = 7.', stage:{pointers:[{idx:0,label:'p'}],highlight:{0:'cur'},extra:'min_price = 7'}},
+    {line:6, vars:{p:1}, note:'p=1 < 7 → new min_price = 1. Buying here would be optimal so far.', stage:{pointers:[{idx:1,label:'p'}],highlight:{1:'cur'},extra:'min_price = 1'}},
+    {line:8, vars:{p:5,profit:4,best:4}, note:'p=5 ≥ min_price(1) → profit if sold today = 5−1 = 4. best=4.', stage:{pointers:[{idx:2,label:'p'}],highlight:{2:'cur',1:'found'},extra:'best = 4'}},
+    {line:8, vars:{p:3,profit:2,best:4}, note:'p=3: profit=2, doesn\'t beat best(4).', stage:{pointers:[{idx:3,label:'p'}],highlight:{3:'cur',1:'found'}}},
+    {line:8, vars:{p:6,profit:5,best:5}, note:'p=6: profit=6−1=5 → new best!', stage:{pointers:[{idx:4,label:'p'}],highlight:{4:'cur',1:'found'},extra:'best = 5'}},
+    {line:8, vars:{p:4,profit:3,best:5}, note:'p=4: profit=3, no improvement.', stage:{pointers:[{idx:5,label:'p'}],highlight:{5:'cur',1:'found'}}},
+    {line:9, vars:{best:5}, note:'Return best = 5 (buy at 1, sell at 6).', stage:{highlight:{1:'found',4:'found'}}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'longest-substr', pattern:'sliding-window', title:'Longest Substring Without Repeating Characters', difficulty:'Medium', tag:'the window classic',
+  big:'O(n) · O(min(n,alphabet))',
+  prompt:'Length of the longest substring with no repeated characters. <code class="k">s="abcabcbb"</code>.',
+  insight:'Expand r every step; when a repeat shows up, shrink l until the repeat is gone.',
+  stageKind:'array', init:{arr:['a','b','c','a','b','c','b','b']},
+  code:`def length_of_longest_substring(s):
+    seen = set()
+    l = 0
+    best = 0
+    for r, ch in enumerate(s):
+        while ch in seen:
+            seen.remove(s[l])
+            l += 1
+        seen.add(ch)
+        best = max(best, r - l + 1)
+    return best`,
+  steps:[
+    {line:2, vars:{seen:'{}',l:0,best:0}, note:'Window [l,r] holds only unique chars. Expand r; shrink l on a repeat.', stage:{highlight:{}}},
+    {line:9, vars:{r:0,ch:'a'}, note:'r=0, ch=a — not seen. Add it. window="a" (len 1).', stage:{pointers:[{idx:0,label:'l'},{idx:0,label:'r'}],highlight:{0:'window'},extra:'seen={a}   best=1'}},
+    {line:9, vars:{r:1,ch:'b'}, note:'b not seen. window="ab" (len 2).', stage:{pointers:[{idx:0,label:'l'},{idx:1,label:'r'}],highlight:{0:'window',1:'window'},extra:'seen={a,b}   best=2'}},
+    {line:9, vars:{r:2,ch:'c'}, note:'c not seen. window="abc" (len 3).', stage:{pointers:[{idx:0,label:'l'},{idx:2,label:'r'}],highlight:{0:'window',1:'window',2:'window'},extra:'seen={a,b,c}   best=3'}},
+    {line:7, vars:{r:3,ch:'a'}, note:'r=3, ch=a — already in seen! Shrink: remove s[l]=a, l → 1.', stage:{pointers:[{idx:1,label:'l'},{idx:3,label:'r'}],highlight:{0:'discard',1:'window',2:'window',3:'cmp'},extra:'seen={b,c}'}},
+    {line:9, vars:{l:1,r:3,best:3}, note:'a no longer in seen → add it back. window="bca" (len 3), best stays 3.', stage:{pointers:[{idx:1,label:'l'},{idx:3,label:'r'}],highlight:{1:'window',2:'window',3:'window'},extra:'seen={b,c,a}'}},
+    {line:7, vars:{r:6,ch:'b'}, note:'…window keeps sliding the same way… at r=6 (2nd b), shrink until the first b leaves.', stage:{pointers:[{idx:5,label:'l'},{idx:6,label:'r'}],highlight:{5:'window',6:'window'},extra:'seen={c,b}'}},
+    {line:11, vars:{best:3}, note:'Longest unique-char window found was length 3 ("abc"). Return 3.', stage:{highlight:{}}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'min-window-substring', pattern:'sliding-window', title:'Minimum Window Substring', difficulty:'Hard', tag:'top interview target',
+  big:'O(n) · O(k)',
+  prompt:'Smallest substring of s containing every character of t. <code class="k">s="ADOBECODEBANC", t="ABC"</code>.',
+  insight:'Expand r until the window covers all of t; then greedily shrink l while it still covers.',
+  stageKind:'array', init:{arr:['A','D','O','B','E','C','O','D','E','B','A','N','C']},
+  code:`def min_window(s, t):
+    need = Counter(t)
+    missing = len(t)
+    l = 0
+    best_l, best_r = 0, len(s) + 1
+    for r in range(len(s)):
+        ch = s[r]
+        if need[ch] > 0:
+            missing -= 1
+        need[ch] -= 1
+        while missing == 0:
+            if r - l + 1 < best_r - best_l:
+                best_l, best_r = l, r + 1
+            need[s[l]] += 1
+            if need[s[l]] > 0:
+                missing += 1
+            l += 1
+    return s[best_l:best_r] if best_r <= len(s) else ""`,
+  steps:[
+    {line:2, vars:{t:'"ABC"',need:'{A:1,B:1,C:1}',missing:3}, note:'need = required counts; missing = how many are still unmet.', stage:{highlight:{}}},
+    {line:10, vars:{r:4,ch:'E',missing:1}, note:'r scans right through A,D,O,B,E. Only B was still needed → missing drops 3→2→1.', stage:{pointers:[{idx:0,label:'l'},{idx:4,label:'r'}],highlight:{0:'window',1:'window',2:'window',3:'window',4:'window'}}},
+    {line:10, vars:{r:5,ch:'C',missing:0}, note:'r=5 hits C, the last missing letter → missing=0. Window "ADOBEC" is now VALID.', stage:{pointers:[{idx:0,label:'l'},{idx:5,label:'r'}],highlight:{0:'window',1:'window',2:'window',3:'window',4:'window',5:'window'},extra:'missing=0 → enter shrink loop'}},
+    {line:13, vars:{best:'"ADOBEC"',len:6}, note:'First valid window found: best="ADOBEC" (length 6).', stage:{pointers:[{idx:0,label:'l'},{idx:5,label:'r'}],highlight:{0:'found',1:'found',2:'found',3:'found',4:'found',5:'found'}}},
+    {line:16, vars:{l:1,'s[l-1]':'A',missing:1}, note:'Try to shrink: releasing A makes it needed again → missing=1. Stop shrinking, resume expanding.', stage:{pointers:[{idx:1,label:'l'},{idx:5,label:'r'}],highlight:{0:'discard'}}},
+    {line:10, vars:{r:9,ch:'B',missing:1}, note:'r advances through O,D,E,B — none complete the window again yet.', stage:{pointers:[{idx:1,label:'l'},{idx:9,label:'r'}],highlight:{1:'window',2:'window',3:'window',4:'window',5:'window',6:'window',7:'window',8:'window',9:'window'}}},
+    {line:10, vars:{r:10,ch:'A',missing:0}, note:'r=10 hits A again → missing=0. Window [1,10] is valid but length 10 — worse than best(6), no update.', stage:{pointers:[{idx:1,label:'l'},{idx:10,label:'r'}],highlight:{1:'window',10:'window'}}},
+    {line:17, vars:{l:5,missing:0}, note:'Shrink l from 1→5 (dropping D,O,B,E — none were the last copy needed) — free shrinking.', stage:{pointers:[{idx:5,label:'l'},{idx:10,label:'r'}],highlight:{5:'window',10:'window'}}},
+    {line:16, vars:{l:6,missing:1}, note:'Dropping s[5]=C makes C needed again → missing=1. Best is still "ADOBEC".', stage:{pointers:[{idx:6,label:'l'},{idx:10,label:'r'}],highlight:{}}},
+    {line:10, vars:{r:12,ch:'C',missing:0}, note:'r advances through N, then C at r=12 completes the window again: valid.', stage:{pointers:[{idx:6,label:'l'},{idx:12,label:'r'}],highlight:{6:'window',7:'window',8:'window',9:'window',10:'window',11:'window',12:'window'}}},
+    {line:13, vars:{l:9,best:'"BANC"',len:4}, note:'Shrinking now finds two tighter windows: "EBANC"(5) then "BANC"(4) — new best!', stage:{pointers:[{idx:9,label:'l'},{idx:12,label:'r'}],highlight:{9:'found',10:'found',11:'found',12:'found'},extra:'best = "BANC"'}},
+    {line:18, vars:{return:'"BANC"'}, note:'l advances past B (needed again) → missing=1, loop ends. Return the shortest valid window.', stage:{highlight:{9:'found',10:'found',11:'found',12:'found'}}},
+  ]
+});
+
+QUIZZES['sliding-window'] = [
+  {tag:'Recognition', qt:'Which phrase points to sliding window, not plain two pointers?', opts:[
+    {t:'"pair that sums to target"',c:0},
+    {t:'"longest/shortest substring or sub-array satisfying some condition"',c:1},
+    {t:'"reverse a linked list"',c:0},{t:'"kth largest element"',c:0}],
+    expl:'Sliding window is for contiguous sub-array/sub-string optimization — the window only ever grows or shrinks, never restarts from scratch.'},
+  {tag:'Complexity', qt:'Why is Longest Substring Without Repeating Characters O(n) and not O(n²), even though there\'s a nested while loop?', opts:[
+    {t:'The while loop never actually runs',c:0},
+    {t:'Because l only ever moves forward — across the whole run it advances at most n times total, same as r',c:1},
+    {t:'Because Python sets are O(n)',c:0},{t:'It isn\'t O(n), it\'s actually O(n²)',c:0}],
+    expl:'Amortized analysis: l and r each traverse the string at most once in total, so total work is O(n) + O(n) = O(n), not O(n) per r.'},
+  {tag:'Minimum Window Substring', qt:'In Minimum Window Substring, what triggers switching from "expand r" to "shrink l"?', opts:[
+    {t:'A fixed window size is reached',c:0},
+    {t:'missing drops to 0 — the window currently contains every required character at least once',c:1},
+    {t:'The array is sorted',c:0},{t:'Every 3 characters, by convention',c:0}],
+    expl:'The window is only shrunk while it stays valid (missing==0); the moment shrinking breaks validity, you go back to expanding r.'},
+];
+
+/* ---------- 04 Stack ---------- */
+PROBLEMS.push({
+  id:'valid-parentheses', pattern:'stack', title:'Valid Parentheses', difficulty:'Easy', tag:'push openers, match closers',
+  big:'O(n) · O(n)',
+  prompt:'Check if brackets in <code class="k">"{[()]}"</code> are properly nested and closed.',
+  insight:'Push every opener. On a closer, pop and check it matches — LIFO mirrors nesting exactly.',
+  stageKind:'stack', init:{arr:[]},
+  code:`def is_valid(s):
+    pairs = {')':'(', ']':'[', '}':'{'}
+    stack = []
+    for ch in s:
+        if ch in pairs:
+            if not stack or stack.pop() != pairs[ch]:
+                return False
+        else:
+            stack.append(ch)
+    return not stack`,
+  steps:[
+    {line:3, vars:{s:'"{[()]}"',stack:'[]'}, note:'Empty stack. Push openers; pop-and-match on closers.', stage:{arr:[],highlight:{}}},
+    {line:8, vars:{ch:'"{"'}, note:'{ is an opener → push it.', stage:{arr:['{'],highlight:{0:'cur'}}},
+    {line:8, vars:{ch:'"["'}, note:'[ is an opener → push it.', stage:{arr:['{','['],highlight:{1:'cur'}}},
+    {line:8, vars:{ch:'"("'}, note:'( is an opener → push it.', stage:{arr:['{','[','('],highlight:{2:'cur'}}},
+    {line:6, vars:{ch:'")"',popped:'"("'}, note:') closes — pop top "(" — matches pairs[")"] = "(" ✓.', stage:{arr:['{','['],highlight:{1:'found'}}},
+    {line:6, vars:{ch:'"]"',popped:'"["'}, note:'] closes — pop top "[" — matches ✓.', stage:{arr:['{'],highlight:{0:'found'}}},
+    {line:6, vars:{ch:'"}"',popped:'"{"'}, note:'} closes — pop top "{" — matches ✓.', stage:{arr:[],highlight:{}}},
+    {line:9, vars:{stack:'[]'}, note:'Stack is empty → every bracket matched. Return True.', stage:{arr:[],highlight:{},extra:'return not stack  →  True'}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'daily-temperatures', pattern:'stack', title:'Daily Temperatures', difficulty:'Medium', tag:'the monotonic-stack template',
+  big:'O(n) · O(n)',
+  prompt:'For each day, how many days until a warmer temperature? <code class="k">[73,74,75,71,69,72,76,73]</code>.',
+  insight:'Keep a stack of day-indices with decreasing temps. A warmer day pops (and answers) everyone cooler.',
+  stageKind:'stack', init:{arr:[]},
+  code:`def daily_temperatures(t):
+    stack = []
+    res = [0] * len(t)
+    for i, x in enumerate(t):
+        while stack and t[stack[-1]] < x:
+            j = stack.pop()
+            res[j] = i - j
+        stack.append(i)
+    return res`,
+  steps:[
+    {line:3, vars:{t:'[73,74,75,71,69,72,76,73]',stack:'[]'}, note:'Monotonic decreasing stack of indices — pop whenever a warmer day shows up.', stage:{arr:[],highlight:{},extra:'res=[0,0,0,0,0,0,0,0]'}},
+    {line:8, vars:{i:0,x:73}, note:'i=0: stack empty, nothing to pop. Push index 0.', stage:{arr:[0],highlight:{0:'cur'}}},
+    {line:6, vars:{i:1,x:74,'t[top]':73}, note:'i=1: top is day0 (73°) < 74° → warmer day found! Pop 0, res[0]=1−0=1.', stage:{arr:[],highlight:{},extra:'res=[1,0,0,0,0,0,0,0]'}},
+    {line:8, vars:{i:1}, note:'Push index 1 (74°).', stage:{arr:[1],highlight:{0:'cur'}}},
+    {line:6, vars:{i:2,x:75,'t[top]':74}, note:'i=2: top is day1 (74°) < 75° → pop 1, res[1]=2−1=1.', stage:{arr:[],highlight:{},extra:'res=[1,1,0,0,0,0,0,0]'}},
+    {line:8, vars:{i:2}, note:'Push index 2 (75° — the hottest run starts).', stage:{arr:[2],highlight:{0:'cur'}}},
+    {line:8, vars:{i:'3, 4'}, note:'i=3 (71°) and i=4 (69°) are cooler than day2\'s 75° → nothing to pop, just push both.', stage:{arr:[2,3,4],highlight:{0:'found'}}},
+    {line:6, vars:{i:5,x:72}, note:'i=5, 72°: pop day4(69°→res=1), then day3(71°→res=2). Day2(75°) is NOT < 72° → stop.', stage:{arr:[2],highlight:{},extra:'res=[1,1,0,2,1,0,0,0]'}},
+    {line:8, vars:{i:5}, note:'Push index 5 (72°).', stage:{arr:[2,5],highlight:{1:'cur'}}},
+    {line:6, vars:{i:6,x:76}, note:'i=6, 76°: pops day5(72°→res=1) then day2(75°→res=4) — both cooler than 76°.', stage:{arr:[],highlight:{},extra:'res=[1,1,4,2,1,1,0,0]'}},
+    {line:8, vars:{i:'6, 7'}, note:'Push 6, then 7 (73°). Nothing left in the stack is cooler, so those days stay 0 — no warmer day ahead of them.', stage:{arr:[6,7],highlight:{0:'found'}}},
+    {line:9, vars:{res:'[1,1,4,2,1,1,0,0]'}, note:'Return res.', stage:{arr:[6,7],highlight:{}}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'min-stack', pattern:'stack', title:'Min Stack', difficulty:'Medium', tag:'O(1) getMin, common OOP ask',
+  big:'O(1) all ops · O(n) space',
+  prompt:'Design a stack with push/pop/top and <code class="k">get_min()</code> — all in O(1).',
+  insight:'A second parallel stack tracks "the min at this level" so getMin never has to scan.',
+  stageKind:'stack', init:{arr:[]},
+  code:`class MinStack:
+    def __init__(self):
+        self.stack = []
+        self.mins = []
+    def push(self, x):
+        self.stack.append(x)
+        m = x if not self.mins else min(x, self.mins[-1])
+        self.mins.append(m)
+    def pop(self):
+        self.stack.pop()
+        self.mins.pop()
+    def top(self):
+        return self.stack[-1]
+    def get_min(self):
+        return self.mins[-1]`,
+  steps:[
+    {line:4, vars:{stack:'[]',mins:'[]'}, note:'Two parallel stacks: values, and the running min at each level.', stage:{arr:[],highlight:{}}},
+    {line:7, vars:{op:'push(3)'}, note:'push(3): stack=[3]. No mins yet, so min=3.', stage:{arr:[3],highlight:{0:'cur'},extra:'mins = [3]'}},
+    {line:7, vars:{op:'push(5)'}, note:'push(5): stack=[3,5]. min(5, mins.top=3) = 3 → mins stays on 3.', stage:{arr:[3,5],highlight:{1:'cur'},extra:'mins = [3, 3]'}},
+    {line:7, vars:{op:'push(2)'}, note:'push(2): stack=[3,5,2]. min(2,3) = 2 → new min level.', stage:{arr:[3,5,2],highlight:{2:'cur'},extra:'mins = [3, 3, 2]'}},
+    {line:7, vars:{op:'push(1)'}, note:'push(1): stack=[3,5,2,1]. min(1,2) = 1 → new min level.', stage:{arr:[3,5,2,1],highlight:{3:'cur'},extra:'mins = [3, 3, 2, 1]'}},
+    {line:10, vars:{op:'pop()'}, note:'pop(): both stacks drop their top together. stack=[3,5,2], mins=[3,3,2].', stage:{arr:[3,5,2],highlight:{2:'found'},extra:'mins = [3, 3, 2]'}},
+    {line:14, vars:{op:'get_min()',result:2}, note:'get_min() just peeks mins[-1] — O(1), no scanning. Returns 2.', stage:{arr:[3,5,2],highlight:{2:'found'},extra:'mins top = 2'}},
+  ]
+});
+
+QUIZZES['stack'] = [
+  {tag:'Recognition', qt:'Which signal points to a stack, not a queue?', opts:[
+    {t:'"process level by level"',c:0},
+    {t:'"matching pairs / nested structure / undo the most recent action"',c:1},
+    {t:'"shortest path in an unweighted graph"',c:0},{t:'"k most frequent elements"',c:0}],
+    expl:'Nesting and "undo the last thing" are LIFO by nature — a stack mirrors that directly.'},
+  {tag:'Monotonic stack', qt:'In Daily Temperatures, what does it mean when an index gets POPPED?', opts:[
+    {t:'That day\'s temperature was invalid',c:0},
+    {t:'A warmer day was just found for it — the pop computes and finalizes its answer',c:1},
+    {t:'The stack overflowed',c:0},{t:'It means we skip that day entirely',c:0}],
+    expl:'The stack holds days still "waiting" for a warmer day. Popping = found it, so we can compute res[j] = i - j right then.'},
+  {tag:'Min Stack', qt:'Why keep a whole second stack instead of just one variable tracking the current min?', opts:[
+    {t:'A single variable can\'t be updated at all',c:0},
+    {t:'A single variable would be lost on pop() — you\'d have no way to recover the PREVIOUS min once the current min is popped off',c:1},
+    {t:'It\'s just a style preference',c:0},{t:'To make push() slower on purpose',c:0}],
+    expl:'Popping the current minimum needs to reveal the min "one level down" — a single variable can\'t remember history, but a parallel stack can, in O(1).'},
+];
+
+/* ---------- 05 Binary Search ---------- */
+PROBLEMS.push({
+  id:'binary-search-classic', pattern:'binary-search', title:'Classic Binary Search', difficulty:'Easy', tag:'halve the space',
+  big:'O(log n) · O(1)',
+  prompt:'Find target in a sorted array <code class="k">[-1,0,3,5,9,12]</code>, target=9.',
+  insight:'Compare the middle; discard the half that can\'t contain the answer. Repeat.',
+  stageKind:'array', init:{arr:[-1,0,3,5,9,12]},
+  code:`def binary_search(nums, target):
+    l, r = 0, len(nums) - 1
+    while l <= r:
+        mid = (l + r) // 2
+        if nums[mid] == target:
+            return mid
+        elif nums[mid] < target:
+            l = mid + 1
+        else:
+            r = mid - 1
+    return -1`,
+  steps:[
+    {line:2, vars:{target:9,l:0,r:5}, note:'Search space is the whole array.', stage:{pointers:[{idx:0,label:'l'},{idx:5,label:'r'}],highlight:{0:'cur',5:'cur'}}},
+    {line:4, vars:{mid:2}, note:'mid = (0+5)//2 = 2.', stage:{pointers:[{idx:0,label:'l'},{idx:2,label:'mid'},{idx:5,label:'r'}],highlight:{2:'cmp'}}},
+    {line:8, vars:{'nums[mid]':3}, note:'nums[2]=3 < 9 → target is to the right. Discard the whole left half. l = mid+1 = 3.', stage:{highlight:{0:'discard',1:'discard',2:'discard'}}},
+    {line:3, vars:{l:3,r:5}, note:'New search space: indices 3..5 — half the array just vanished.', stage:{pointers:[{idx:3,label:'l'},{idx:5,label:'r'}],highlight:{3:'cur',5:'cur'}}},
+    {line:4, vars:{mid:4}, note:'mid = (3+5)//2 = 4.', stage:{pointers:[{idx:3,label:'l'},{idx:4,label:'mid'},{idx:5,label:'r'}],highlight:{4:'cmp'}}},
+    {line:6, vars:{'nums[mid]':9}, note:'nums[4]=9 == target → found! Return index 4.', stage:{highlight:{4:'found'}}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'search-rotated', pattern:'binary-search', title:'Search in Rotated Sorted Array', difficulty:'Medium', tag:'find the sorted half',
+  big:'O(log n) · O(1)',
+  prompt:'Sorted array rotated at an unknown pivot: <code class="k">[4,5,6,7,0,1,2]</code>, target=0.',
+  insight:'One half of [l,mid] or [mid,r] is always genuinely sorted — check which, then decide if target lives there.',
+  stageKind:'array', init:{arr:[4,5,6,7,0,1,2]},
+  code:`def search(nums, target):
+    l, r = 0, len(nums) - 1
+    while l <= r:
+        mid = (l + r) // 2
+        if nums[mid] == target:
+            return mid
+        if nums[l] <= nums[mid]:
+            if nums[l] <= target < nums[mid]:
+                r = mid - 1
+            else:
+                l = mid + 1
+        else:
+            if nums[mid] < target <= nums[r]:
+                l = mid + 1
+            else:
+                r = mid - 1
+    return -1`,
+  steps:[
+    {line:2, vars:{target:0,l:0,r:6}, note:'Rotated at some pivot — but one half is always fully sorted.', stage:{pointers:[{idx:0,label:'l'},{idx:6,label:'r'}],highlight:{0:'cur',6:'cur'}}},
+    {line:4, vars:{mid:3}, note:'mid=(0+6)//2=3, nums[3]=7.', stage:{pointers:[{idx:0,label:'l'},{idx:3,label:'mid'},{idx:6,label:'r'}],highlight:{3:'cmp'}}},
+    {line:7, vars:{'nums[l]':4,'nums[mid]':7}, note:'nums[0]=4 ≤ nums[3]=7 → the LEFT half [0..3] is the sorted one.', stage:{highlight:{0:'window',1:'window',2:'window',3:'window'}}},
+    {line:8, vars:{target:0}, note:'Is target(0) inside sorted range [4,7)? No → it must be in the other half. l = mid+1 = 4.', stage:{highlight:{0:'discard',1:'discard',2:'discard',3:'discard'}}},
+    {line:3, vars:{l:4,r:6}, note:'New search space: indices 4..6.', stage:{pointers:[{idx:4,label:'l'},{idx:6,label:'r'}],highlight:{4:'cur',6:'cur'}}},
+    {line:4, vars:{mid:5}, note:'mid=(4+6)//2=5, nums[5]=1.', stage:{pointers:[{idx:4,label:'l'},{idx:5,label:'mid'},{idx:6,label:'r'}],highlight:{5:'cmp'}}},
+    {line:7, vars:{'nums[l]':0,'nums[mid]':1}, note:'nums[4]=0 ≤ nums[5]=1 → LEFT half [4..5] is sorted.', stage:{highlight:{4:'cur',5:'window'}}},
+    {line:8, vars:{target:0}, note:'Is target(0) inside sorted range [0,1)? Yes (0≤0<1) → r = mid−1 = 4.', stage:{highlight:{5:'discard'}}},
+    {line:3, vars:{l:4,r:4}, note:'Search space narrows to a single index: 4.', stage:{pointers:[{idx:4,label:'l/r'}],highlight:{4:'cur'}}},
+    {line:6, vars:{mid:4,'nums[mid]':0}, note:'mid=4, nums[4]=0 == target → found! Return 4.', stage:{highlight:{4:'found'}}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'koko-bananas', pattern:'binary-search', title:'Koko Eating Bananas', difficulty:'Medium', tag:'binary search on the answer',
+  big:'O(n log m) · O(1)',
+  prompt:'Piles <code class="k">[3,6,7,11]</code>, h=8 hours. Find the minimum eating speed to finish all piles in time.',
+  insight:'Don\'t search the array — binary search the ANSWER (speed 1..max(piles)); "hours needed" is monotonic in speed.',
+  stageKind:'array', init:{arr:[3,6,7,11]},
+  code:`def min_eating_speed(piles, h):
+    l, r = 1, max(piles)
+    while l < r:
+        mid = (l + r) // 2
+        hours = sum((p + mid - 1) // mid for p in piles)
+        if hours <= h:
+            r = mid
+        else:
+            l = mid + 1
+    return l`,
+  steps:[
+    {line:2, vars:{piles:'[3,6,7,11]',h:8,l:1,r:11}, note:'Search speeds 1..11 (max pile). Faster speed → fewer hours needed (monotonic).', stage:{highlight:{}}},
+    {line:4, vars:{mid:6}, note:'Try speed 6.', stage:{highlight:{},extra:'candidate speed = 6'}},
+    {line:5, vars:{hours:6}, note:'Hours needed: ⌈3/6⌉+⌈6/6⌉+⌈7/6⌉+⌈11/6⌉ = 1+1+2+2 = 6.', stage:{highlight:{},extra:'hours(6) = 6 ≤ h(8) → speed 6 WORKS, try slower'}},
+    {line:6, vars:{r:6}, note:'6 ≤ 8 → this speed works. Maybe we can go even slower: r = mid = 6.', stage:{highlight:{}}},
+    {line:4, vars:{l:1,r:6,mid:3}, note:'Try speed 3.', stage:{highlight:{},extra:'candidate speed = 3'}},
+    {line:5, vars:{hours:10}, note:'Hours needed: 1+2+3+4 = 10 > 8 → too slow, speed 3 fails.', stage:{highlight:{},extra:'hours(3) = 10 > h(8) → speed 3 too slow'}},
+    {line:8, vars:{l:4}, note:'10 > 8 → must eat faster. l = mid+1 = 4.', stage:{highlight:{}}},
+    {line:4, vars:{l:4,r:6,mid:5}, note:'Try speed 5.', stage:{highlight:{},extra:'candidate speed = 5'}},
+    {line:5, vars:{hours:8}, note:'Hours needed: 1+2+2+3 = 8 ≤ 8 → works! Try slower again: r=5.', stage:{highlight:{},extra:'hours(5) = 8 ≤ h(8) → speed 5 works'}},
+    {line:4, vars:{l:4,r:5,mid:4}, note:'Try speed 4.', stage:{highlight:{},extra:'candidate speed = 4'}},
+    {line:6, vars:{hours:8,r:4}, note:'Hours needed at speed 4: 1+2+2+3 = 8 ≤ 8 → still works! r=4. Now l==r=4, loop ends.', stage:{highlight:{},extra:'hours(4) = 8 ≤ h(8)'}},
+    {line:9, vars:{return:4}, note:'Minimum speed that finishes in time: 4 bananas/hour.', stage:{highlight:{}}},
+  ]
+});
+
+QUIZZES['binary-search'] = [
+  {tag:'Recognition', qt:'"Minimize the maximum" or "maximize the minimum" over a range of possible answers is a strong signal for…', opts:[
+    {t:'Binary search on the answer, not on the array itself',c:1},
+    {t:'A hash map',c:0},{t:'Backtracking',c:0},{t:'A monotonic stack',c:0}],
+    expl:'When "can we achieve X?" is monotonic (true up to a point, then false, or vice versa), binary search the candidate answers directly — Koko Eating Bananas is the textbook example.'},
+  {tag:'Rotated array', qt:'In Search in Rotated Sorted Array, why check `nums[l] <= nums[mid]` first?', opts:[
+    {t:'It\'s not necessary, just a style choice',c:0},
+    {t:'To determine WHICH half [l,mid] or [mid,r] is the genuinely sorted one — the rotation breaks global order, but one half is always intact',c:1},
+    {t:'To sort the array before searching',c:0},{t:'To check for duplicates',c:0}],
+    expl:'A single rotation point means one of the two halves around mid is always fully sorted; once you know which, a normal sorted-range check tells you whether target could be in it.'},
+  {tag:'Complexity', qt:'Koko Eating Bananas runs in what time complexity?', opts:[
+    {t:'O(n) — one pass over piles',c:0},
+    {t:'O(n log m) — binary search over speed (log of max pile m), summing over n piles each check',c:1},
+    {t:'O(n²)',c:0},{t:'O(log n) only',c:0}],
+    expl:'Each of the O(log m) candidate speeds requires an O(n) pass to sum hours across all piles → O(n log m) total.'},
+];
+
+/* ---------- 06 Linked List ---------- */
+PROBLEMS.push({
+  id:'reverse-list', pattern:'linked-list', title:'Reverse a Linked List', difficulty:'Easy', tag:'the fundamental pointer move',
+  big:'O(n) · O(1)',
+  prompt:'Reverse <code class="k">1 → 2 → 3 → None</code> in place.',
+  insight:'Walk forward, but at each node flip .next to point backward — three pointers (prev, curr, nxt) do it in one pass.',
+  stageKind:'linkedlist',
+  init:{layout:{w:340,h:100,nodes:[{id:'n1',x:50,y:55,val:1},{id:'n2',x:140,y:55,val:2},{id:'n3',x:230,y:55,val:3},{id:'null',x:310,y:55,val:null}],
+    edges:[['n1','n2'],['n2','n3'],['n3','null']]}},
+  code:`def reverse_list(head):
+    prev = None
+    curr = head
+    while curr:
+        nxt = curr.next
+        curr.next = prev
+        prev = curr
+        curr = nxt
+    return prev`,
+  steps:[
+    {line:3, vars:{prev:'None',curr:'1'}, note:'prev starts at None; curr starts at head.', stage:{current:'n1',nodeLabels:[{id:'n1',label:'curr'}],edges:[['n1','n2'],['n2','n3'],['n3','null']]}},
+    {line:5, vars:{nxt:'2'}, note:'Save curr.next (node 2) before we overwrite it — otherwise we\'d lose the rest of the list.', stage:{current:'n1',nodeLabels:[{id:'n1',label:'curr'},{id:'n2',label:'nxt'}],edges:[['n1','n2'],['n2','n3'],['n3','null']]}},
+    {line:6, vars:{}, note:'curr.next = prev (None) → node 1 now points to null instead of node 2.', stage:{current:'n1',nodeLabels:[{id:'n1',label:'curr'},{id:'n2',label:'nxt'}],edges:[['n1','null',true],['n2','n3'],['n3','null']]}},
+    {line:7, vars:{prev:'1',curr:'2'}, note:'prev = curr (1); curr = nxt (2). Both pointers slide forward.', stage:{current:'n2',nodeLabels:[{id:'n1',label:'prev'},{id:'n2',label:'curr'}],edges:[['n1','null',true],['n2','n3'],['n3','null']]}},
+    {line:5, vars:{nxt:'3'}, note:'Save curr.next (node 3).', stage:{current:'n2',nodeLabels:[{id:'n1',label:'prev'},{id:'n2',label:'curr'},{id:'n3',label:'nxt'}],edges:[['n1','null'],['n2','n3'],['n3','null']]}},
+    {line:6, vars:{}, note:'node 2 now points BACK to node 1.', stage:{current:'n2',nodeLabels:[{id:'n1',label:'prev'},{id:'n2',label:'curr'},{id:'n3',label:'nxt'}],edges:[['n2','n1',true],['n1','null'],['n3','null']]}},
+    {line:7, vars:{prev:'2',curr:'3'}, note:'prev = 2, curr = 3.', stage:{current:'n3',nodeLabels:[{id:'n2',label:'prev'},{id:'n3',label:'curr'}],edges:[['n2','n1'],['n1','null'],['n3','null']]}},
+    {line:5, vars:{nxt:'None'}, note:'curr.next is None (end of original list) → nxt = None.', stage:{current:'n3',nodeLabels:[{id:'n2',label:'prev'},{id:'n3',label:'curr'},{id:'null',label:'nxt'}],edges:[['n2','n1'],['n1','null'],['n3','null']]}},
+    {line:6, vars:{}, note:'node 3 now points BACK to node 2.', stage:{current:'n3',nodeLabels:[{id:'n2',label:'prev'},{id:'n3',label:'curr'}],edges:[['n3','n2',true],['n2','n1'],['n1','null']]}},
+    {line:7, vars:{prev:'3',curr:'None'}, note:'prev = 3, curr = None → loop condition fails, we\'re done.', stage:{nodeLabels:[{id:'n3',label:'prev'}],edges:[['n3','n2'],['n2','n1'],['n1','null']]}},
+    {line:9, vars:{return:'3 → 2 → 1 → None'}, note:'Return prev — it\'s the new head. The list is fully reversed.', stage:{visited:['n1','n2','n3'],edges:[['n3','n2'],['n2','n1'],['n1','null']]}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'merge-two-lists', pattern:'linked-list', title:'Merge Two Sorted Lists', difficulty:'Easy', tag:'dummy-head pattern',
+  big:'O(n+m) · O(1)',
+  prompt:'Merge <code class="k">1→2→4</code> and <code class="k">1→3→4</code> into one sorted list.',
+  insight:'A dummy head node avoids special-casing "is this the first node?" — always take the smaller of the two current heads.',
+  stageKind:'linkedlist',
+  init:{layout:{w:300,h:130,nodes:[
+    {id:'1a',x:50,y:30,val:1},{id:'2a',x:140,y:30,val:2},{id:'4a',x:230,y:30,val:4},
+    {id:'1b',x:50,y:100,val:1},{id:'3b',x:140,y:100,val:3},{id:'4b',x:230,y:100,val:4}],
+    edges:[['1a','2a'],['2a','4a'],['1b','3b'],['3b','4b']]}},
+  code:`def merge_two_lists(l1, l2):
+    dummy = tail = ListNode()
+    while l1 and l2:
+        if l1.val <= l2.val:
+            tail.next = l1
+            l1 = l1.next
+        else:
+            tail.next = l2
+            l2 = l2.next
+        tail = tail.next
+    tail.next = l1 or l2
+    return dummy.next`,
+  steps:[
+    {line:2, vars:{l1:'[1,2,4]',l2:'[1,3,4]'}, note:'A dummy node kicks off the result list — no special first-node logic needed.', stage:{side:{label:'merged:',items:[]}}},
+    {line:4, vars:{'l1.val':1,'l2.val':1}, note:'Compare heads: 1 ≤ 1 → tie goes to l1.', stage:{current:'1a',nodeLabels:[{id:'1a',label:'l1'},{id:'1b',label:'l2'}],side:{label:'merged:',items:[]}}},
+    {line:6, vars:{taken:1}, note:'tail.next = l1(1). Advance l1 to its next node (2).', stage:{visited:['1a'],nodeLabels:[{id:'2a',label:'l1'},{id:'1b',label:'l2'}],side:{label:'merged:',items:['1']}}},
+    {line:4, vars:{'l1.val':2,'l2.val':1}, note:'Compare: 2 ≤ 1? No → take from l2.', stage:{current:'1b',visited:['1a'],nodeLabels:[{id:'2a',label:'l1'},{id:'1b',label:'l2'}],side:{label:'merged:',items:['1']}}},
+    {line:9, vars:{taken:1}, note:'tail.next = l2(1). Advance l2 to 3.', stage:{visited:['1a','1b'],nodeLabels:[{id:'2a',label:'l1'},{id:'3b',label:'l2'}],side:{label:'merged:',items:['1','1']}}},
+    {line:4, vars:{'l1.val':2,'l2.val':3}, note:'Compare: 2 ≤ 3 → take from l1.', stage:{current:'2a',visited:['1a','1b'],nodeLabels:[{id:'2a',label:'l1'},{id:'3b',label:'l2'}],side:{label:'merged:',items:['1','1']}}},
+    {line:6, vars:{taken:2}, note:'Advance l1 to 4.', stage:{visited:['1a','1b','2a'],nodeLabels:[{id:'4a',label:'l1'},{id:'3b',label:'l2'}],side:{label:'merged:',items:['1','1','2']}}},
+    {line:9, vars:{taken:3,'l1.val':4,'l2.val':3}, note:'Compare: 4 ≤ 3? No → take from l2. Advance l2 to 4.', stage:{visited:['1a','1b','2a','3b'],nodeLabels:[{id:'4a',label:'l1'},{id:'4b',label:'l2'}],side:{label:'merged:',items:['1','1','2','3']}}},
+    {line:6, vars:{taken:4,'l1.val':4,'l2.val':4}, note:'Compare: 4 ≤ 4 → tie goes to l1 again. l1 becomes None — loop ends.', stage:{visited:['1a','1b','2a','3b','4a'],side:{label:'merged:',items:['1','1','2','3','4']}}},
+    {line:11, vars:{l2:'[4]'}, note:'One list is empty — splice the REST of l2 on directly, no more comparisons needed.', stage:{visited:['1a','1b','2a','3b','4a','4b'],side:{label:'merged:',items:['1','1','2','3','4','4']}}},
+    {line:12, vars:{result:'1→1→2→3→4→4'}, note:'Return dummy.next — the fully merged, sorted list.', stage:{visited:['1a','1b','2a','3b','4a','4b']}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'linked-list-cycle', pattern:'linked-list', title:'Linked List Cycle', difficulty:'Easy', tag:"Floyd's tortoise & hare",
+  big:'O(n) · O(1)',
+  prompt:'Detect whether a linked list has a cycle, using O(1) extra space.',
+  insight:'A slow pointer (1 step) and fast pointer (2 steps) MUST meet inside a cycle — fast wraps around and laps slow.',
+  stageKind:'linkedlist',
+  init:{layout:{w:280,h:130,nodes:[{id:'n1',x:40,y:65,val:3},{id:'n2',x:130,y:65,val:2},{id:'n3',x:210,y:25,val:0},{id:'n4',x:210,y:105,val:-4}],
+    edges:[['n1','n2'],['n2','n3'],['n3','n4'],['n4','n2']]}},
+  code:`def has_cycle(head):
+    slow = fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        if slow == fast:
+            return True
+    return False`,
+  steps:[
+    {line:2, vars:{slow:'n1',fast:'n1'}, note:'Both pointers start at head. fast will always move at 2× the speed of slow.', stage:{current:'n1',nodeLabels:[{id:'n1',label:'slow/fast'}]}},
+    {line:5, vars:{slow:'n2',fast:'n3'}, note:'slow moves 1 step → node 2. fast moves 2 steps → node 3. Not equal yet.', stage:{nodeLabels:[{id:'n2',label:'slow'},{id:'n3',label:'fast'}]}},
+    {line:5, vars:{slow:'n3',fast:'n2'}, note:'slow moves 1 step → node 3. fast moves 2 steps → wraps through the cycle back to node 2! Still not equal, but fast is now BEHIND slow.', stage:{nodeLabels:[{id:'n3',label:'slow'},{id:'n2',label:'fast'}]}},
+    {line:7, vars:{slow:'n4',fast:'n4'}, note:'slow moves 1 step → node 4. fast moves 2 steps → also node 4. slow == fast → cycle confirmed! Return True.', stage:{current:'n4',nodeLabels:[{id:'n4',label:'slow & fast — MET!'}]}},
+  ]
+});
+
+QUIZZES['linked-list'] = [
+  {tag:'Reverse List', qt:'Why do we save `nxt = curr.next` BEFORE doing `curr.next = prev`?', opts:[
+    {t:'It\'s not necessary, just defensive style',c:0},
+    {t:'Because overwriting curr.next first would permanently lose the reference to the rest of the original list',c:1},
+    {t:'To make the function run faster',c:0},{t:'Python requires variables declared in this order',c:0}],
+    expl:'Once curr.next is reassigned, the only way to reach the original "next" node is a saved reference — grab it first or the rest of the list is unreachable.'},
+  {tag:'Merge Two Lists', qt:'What problem does the dummy head node solve?', opts:[
+    {t:'It makes the list circular',c:0},
+    {t:'It avoids a special case for "what is the very first node of the result" — you always just do tail.next = something and slide tail forward',c:1},
+    {t:'It stores the final answer directly',c:0},{t:'It\'s required by Python syntax',c:0}],
+    expl:'Without a dummy, you\'d need an if/else to set the head on the very first insert and a different path afterward — the dummy unifies both into one code path.'},
+  {tag:'Cycle Detection', qt:"Why must the fast and slow pointers eventually meet if there's a cycle?", opts:[
+    {t:'They meet by coincidence, it\'s not guaranteed',c:0},
+    {t:'Once both are inside the cycle, fast gains exactly 1 node on slow every step — a strictly closing gap on a finite loop must eventually hit 0',c:1},
+    {t:'Because the list is sorted',c:0},{t:'It only works if the cycle length is even',c:0}],
+    expl:'Relative speed inside the loop is 1 node/step (fast −slow), and the gap is bounded by the cycle length — it must shrink to exactly 0 within one full lap.'},
+];
+
+/* ---------- 07 Trees ---------- */
+const TREE1 = {w:300,h:190,nodes:[{id:'r',x:150,y:25,val:3},{id:'n9',x:80,y:95,val:9},{id:'n20',x:220,y:95,val:20},{id:'n15',x:170,y:165,val:15},{id:'n7',x:270,y:165,val:7}],
+  edges:[['r','n9'],['r','n20'],['n20','n15'],['n20','n7']]};
+
+PROBLEMS.push({
+  id:'max-depth', pattern:'trees', title:'Maximum Depth', difficulty:'Easy', tag:'the DFS skeleton',
+  big:'O(n) · O(h)',
+  prompt:'Find the max depth of a binary tree.',
+  insight:'Depth of a node = 1 + the deeper of its two children\'s depths. Null nodes are depth 0 — the base case.',
+  stageKind:'tree', init:{layout:TREE1},
+  code:`def max_depth(root):
+    if not root:
+        return 0
+    return 1 + max(max_depth(root.left), max_depth(root.right))`,
+  steps:[
+    {line:1, vars:{node:3}, note:'Start at root (3). Recurse into both children, take the deeper one, add 1.', stage:{current:'r'}},
+    {line:1, vars:{node:9}, note:'Go left to 9 — it has no children.', stage:{current:'n9'}},
+    {line:3, vars:{'depth(9)':1}, note:'Both of 9\'s children are null (depth 0) → depth(9) = 1 + max(0,0) = 1.', stage:{current:'n9',visited:['n9']}},
+    {line:1, vars:{node:20}, note:'Back at 3, now explore right: node 20.', stage:{current:'n20',visited:['n9']}},
+    {line:1, vars:{node:15}, note:'Go left to 15 — no children.', stage:{current:'n15',visited:['n9']}},
+    {line:3, vars:{'depth(15)':1}, note:'depth(15) = 1.', stage:{visited:['n9','n15']}},
+    {line:1, vars:{node:7}, note:'Back at 20, go right to 7 — no children.', stage:{current:'n7',visited:['n9','n15']}},
+    {line:3, vars:{'depth(7)':1}, note:'depth(7) = 1.', stage:{visited:['n9','n15','n7']}},
+    {line:3, vars:{'depth(20)':2}, note:'depth(20) = 1 + max(depth(15), depth(7)) = 1 + max(1,1) = 2.', stage:{visited:['n9','n15','n7','n20']}},
+    {line:3, vars:{'depth(3)':3}, note:'depth(3) = 1 + max(depth(9), depth(20)) = 1 + max(1,2) = 3. Final answer.', stage:{visited:['n9','n15','n7','n20','r']}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'level-order', pattern:'trees', title:'Binary Tree Level Order Traversal', difficulty:'Medium', tag:'the BFS template',
+  big:'O(n) · O(n)',
+  prompt:'Return node values level by level: <code class="k">[[3],[9,20],[15,7]]</code>.',
+  insight:'A queue, processed one whole level at a time — snapshot the queue\'s length before draining it.',
+  stageKind:'tree', init:{layout:TREE1},
+  code:`def level_order(root):
+    if not root: return []
+    res, q = [], deque([root])
+    while q:
+        level = []
+        for _ in range(len(q)):
+            node = q.popleft()
+            level.append(node.val)
+            if node.left:  q.append(node.left)
+            if node.right: q.append(node.right)
+        res.append(level)
+    return res`,
+  steps:[
+    {line:3, vars:{q:'[3]'}, note:'Start with just the root in the queue.', stage:{side:{label:'queue:',items:['3']}}},
+    {line:6, vars:{level:'[]',qsize:1}, note:'Snapshot size=1 → process exactly this level\'s nodes, no more.', stage:{current:'r',side:{label:'queue:',items:['3']}}},
+    {line:7, vars:{node:3}, note:'Pop 3, add to level. Push its children 9 and 20 for the NEXT level.', stage:{visited:['r'],side:{label:'queue:',items:['9','20']}}},
+    {line:10, vars:{res:'[[3]]'}, note:'Level [3] complete. Queue now holds [9, 20].', stage:{visited:['r'],side:{label:'queue:',items:['9','20']}}},
+    {line:6, vars:{qsize:2}, note:'Next level: snapshot size=2 (process exactly 9 and 20, not their children yet).', stage:{visited:['r'],side:{label:'queue:',items:['9','20']}}},
+    {line:7, vars:{node:9}, note:'Pop 9, add to level. No children to push.', stage:{current:'n9',visited:['r'],side:{label:'queue:',items:['20']}}},
+    {line:7, vars:{node:20}, note:'Pop 20, add to level. Push children 15 and 7.', stage:{current:'n20',visited:['r','n9'],side:{label:'queue:',items:['15','7']}}},
+    {line:10, vars:{res:'[[3],[9,20]]'}, note:'Level [9, 20] complete. Queue now holds [15, 7].', stage:{visited:['r','n9','n20'],side:{label:'queue:',items:['15','7']}}},
+    {line:7, vars:{node:15}, note:'Pop 15, add to level.', stage:{current:'n15',visited:['r','n9','n20'],side:{label:'queue:',items:['7']}}},
+    {line:7, vars:{node:7}, note:'Pop 7, add to level.', stage:{current:'n7',visited:['r','n9','n20','n15'],side:{label:'queue:',items:[]}}},
+    {line:10, vars:{res:'[[3],[9,20],[15,7]]'}, note:'Final level complete, queue empty → done.', stage:{visited:['r','n9','n20','n15','n7']}},
+  ]
+});
+
+const TREE2 = {w:300,h:190,nodes:[{id:'r',x:150,y:25,val:5},{id:'n3',x:80,y:95,val:3},{id:'n8',x:220,y:95,val:8},{id:'n1',x:40,y:165,val:1},{id:'n4',x:120,y:165,val:4},{id:'n7',x:180,y:165,val:7},{id:'n9',x:260,y:165,val:9}],
+  edges:[['r','n3'],['r','n8'],['n3','n1'],['n3','n4'],['n8','n7'],['n8','n9']]};
+
+PROBLEMS.push({
+  id:'validate-bst', pattern:'trees', title:'Validate BST', difficulty:'Medium', tag:'carry bounds down',
+  big:'O(n) · O(h)',
+  prompt:'Check that a binary tree satisfies the BST property everywhere, not just parent-vs-child.',
+  insight:'Comparing only to the direct parent is a classic trap — pass down a shrinking (low, high) window instead.',
+  stageKind:'tree', init:{layout:TREE2},
+  code:`def is_valid_bst(root, low=float('-inf'), high=float('inf')):
+    if not root:
+        return True
+    if not (low < root.val < high):
+        return False
+    return (is_valid_bst(root.left, low, root.val) and
+            is_valid_bst(root.right, root.val, high))`,
+  steps:[
+    {line:1, vars:{node:5,low:'-inf',high:'inf'}, note:'Root can be anything. Left recurses with high=5, right recurses with low=5.', stage:{current:'r'}},
+    {line:3, vars:{node:3,low:'-inf',high:5}, note:'3 must be in (-inf, 5) → valid so far.', stage:{current:'n3',visited:['r']}},
+    {line:3, vars:{node:1,low:'-inf',high:3}, note:'1 must be in (-inf, 3) → valid.', stage:{current:'n1',visited:['r','n3']}},
+    {line:3, vars:{node:4,low:3,high:5}, note:'4 must be in (3, 5) → valid. This inherited bound (not just "> parent 3") is exactly what catches the classic trap case.', stage:{current:'n4',visited:['r','n3','n1']}},
+    {line:3, vars:{node:8,low:5,high:'inf'}, note:'Back at root, go right. 8 must be in (5, inf) → valid.', stage:{current:'n8',visited:['r','n3','n1','n4']}},
+    {line:3, vars:{node:7,low:5,high:8}, note:'7 must be in (5, 8) → valid.', stage:{current:'n7',visited:['r','n3','n1','n4','n8']}},
+    {line:3, vars:{node:9,low:8,high:'inf'}, note:'9 must be in (8, inf) → valid.', stage:{current:'n9',visited:['r','n3','n1','n4','n8','n7']}},
+    {line:6, vars:{result:'True'}, note:'Every node respected its inherited (low, high) window → valid BST.', stage:{visited:['r','n3','n1','n4','n8','n7','n9']}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'lca', pattern:'trees', title:'Lowest Common Ancestor (Binary Tree)', difficulty:'Medium', tag:'',
+  big:'O(n) · O(h)',
+  prompt:'Find LCA(p=5, q=4) in a general binary tree (not a BST).',
+  insight:'If a node equals p or q, return it immediately. A node with hits on BOTH sides is the LCA.',
+  stageKind:'tree',
+  init:{layout:{w:300,h:260,nodes:[{id:'r',x:150,y:25,val:3},{id:'n5',x:80,y:95,val:5},{id:'n1',x:220,y:95,val:1},{id:'n6',x:40,y:165,val:6},{id:'n2',x:120,y:165,val:2},{id:'n0',x:180,y:165,val:0},{id:'n8',x:260,y:165,val:8},{id:'n7',x:100,y:235,val:7},{id:'n4',x:150,y:235,val:4}],
+    edges:[['r','n5'],['r','n1'],['n5','n6'],['n5','n2'],['n1','n0'],['n1','n8'],['n2','n7'],['n2','n4']]}},
+  code:`def lowest_common_ancestor(root, p, q):
+    if not root or root == p or root == q:
+        return root
+    left = lowest_common_ancestor(root.left, p, q)
+    right = lowest_common_ancestor(root.right, p, q)
+    if left and right:
+        return root
+    return left or right`,
+  steps:[
+    {line:2, vars:{node:3,p:5,q:4}, note:'root=3: not equal to p or q → search both children.', stage:{current:'r'}},
+    {line:2, vars:{node:5}, note:'Go left: node 5 equals p! Return 5 immediately — no need to search inside its subtree, even though q(4) actually lives there.', stage:{current:'n5',visited:['r']}},
+    {line:2, vars:{node:1}, note:'Meanwhile the right recursion explores node 1 → its children (0, 8) are neither p nor q → that whole branch returns None.', stage:{current:'n1',visited:['r','n5']}},
+    {line:6, vars:{left:5,right:'None'}, note:'Back at root 3: left=5 (truthy), right=None (falsy).', stage:{current:'r',visited:['r','n5','n1']}},
+    {line:7, vars:{result:5}, note:'return left or right → 5. LCA(5, 4) = 5, because 5 is an ancestor of 4 — the recursion short-circuits correctly.', stage:{visited:['r','n5','n1']}},
+  ]
+});
+
+QUIZZES['trees'] = [
+  {tag:'Recognition', qt:'Which signal points to DFS over BFS on a tree?', opts:[
+    {t:'"process level by level" / "shortest path in nodes"',c:0},
+    {t:'"depth", "path sum", "validate a property that depends on ancestors"',c:1},
+    {t:'Neither — trees never use recursion',c:0},{t:'"top k largest values"',c:0}],
+    expl:'DFS (recursion) naturally carries state DOWN a root-to-leaf path (depth, running sum, bounds) — exactly what path/depth/validate problems need. BFS is for level-by-level or shortest-hops questions.'},
+  {tag:'Validate BST', qt:'Why is checking only `node.val > node.left.val` (immediate parent/child) not enough to validate a BST?', opts:[
+    {t:'It IS enough, that\'s the whole rule',c:0},
+    {t:'A deep node could satisfy its immediate parent but still violate an ancestor further up (e.g. a node in the far-left subtree larger than the root)',c:1},
+    {t:'BSTs don\'t have a real definition',c:0},{t:'You should check the sibling instead',c:0}],
+    expl:'The BST property is transitive across the WHOLE left/right subtree, not just one level — passing a shrinking (low, high) bound down enforces that correctly.'},
+  {tag:'LCA', qt:'In the binary-tree LCA algorithm, what does it mean when a recursive call returns a non-null node?', opts:[
+    {t:'An error occurred',c:0},
+    {t:'p or q (or their LCA) was found somewhere in that subtree',c:1},
+    {t:'The subtree is empty',c:0},{t:'The tree is unbalanced',c:0}],
+    expl:'A non-null return bubbles up "found something relevant down here." If both left and right bubble up non-null, the current node is where those two paths meet — the LCA.'},
+];
+
+/* ---------- 08 Heap ---------- */
+PROBLEMS.push({
+  id:'kth-largest', pattern:'heap', title:'Kth Largest Element', difficulty:'Medium', tag:'size-k min-heap',
+  big:'O(n log k) · O(k)',
+  prompt:'Find the kth largest element in <code class="k">[3,2,1,5,6,4]</code>, k=2.',
+  insight:'Keep a MIN-heap capped at size k. Its root is always exactly the kth largest seen so far.',
+  stageKind:'array', init:{arr:[]},
+  code:`def find_kth_largest(nums, k):
+    heap = []
+    for x in nums:
+        heapq.heappush(heap, x)
+        if len(heap) > k:
+            heapq.heappop(heap)
+    return heap[0]`,
+  steps:[
+    {line:2, vars:{k:2,heap:'[]'}, note:'A size-k min-heap — its root will always be the kth largest of what we\'ve seen.', stage:{arr:[],highlight:{}}},
+    {line:4, vars:{x:3}, note:'Push 3.', stage:{arr:[3],highlight:{0:'cur'}}},
+    {line:4, vars:{x:2}, note:'Push 2 — heap keeps the smallest at index 0.', stage:{arr:[2,3],highlight:{0:'cur'}}},
+    {line:4, vars:{x:1}, note:'Push 1 — becomes the new root (smallest so far).', stage:{arr:[1,3,2],highlight:{0:'cur'}}},
+    {line:5, vars:{'len(heap)':3,k:2}, note:'Heap size(3) > k(2) → pop the smallest, keeping only the top-2 largest.', stage:{arr:[1,3,2],highlight:{0:'discard'}}},
+    {line:6, vars:{popped:1,heap:'[2,3]'}, note:'Popped 1 (too small for top 2).', stage:{arr:[2,3],highlight:{0:'found'}}},
+    {line:4, vars:{x:5}, note:'Push 5.', stage:{arr:[2,3,5],highlight:{0:'cur'}}},
+    {line:6, vars:{popped:2,heap:'[3,5]'}, note:'Size 3>2 → pop smallest (2).', stage:{arr:[3,5],highlight:{0:'found'}}},
+    {line:4, vars:{x:6}, note:'Push 6.', stage:{arr:[3,5,6],highlight:{0:'cur'}}},
+    {line:6, vars:{popped:3,heap:'[5,6]'}, note:'Pop smallest (3).', stage:{arr:[5,6],highlight:{0:'found'}}},
+    {line:4, vars:{x:4}, note:'Push 4.', stage:{arr:[4,6,5],highlight:{0:'cur'}}},
+    {line:6, vars:{popped:4,heap:'[5,6]'}, note:'4 is smaller than everything currently kept → pops right back out.', stage:{arr:[5,6],highlight:{0:'found'}}},
+    {line:7, vars:{'heap[0]':5}, note:'Return heap[0] = 5 — the root of a size-k min-heap IS the kth largest.', stage:{arr:[5,6],highlight:{0:'found'}}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'merge-k-lists', pattern:'heap', title:'Merge K Sorted Lists', difficulty:'Hard', tag:'heap over list heads',
+  big:'O(n log k) · O(k)',
+  prompt:'Merge k sorted lists into one: <code class="k">[[1,4,5],[1,3,4],[2,6]]</code>.',
+  insight:'A min-heap holds just ONE candidate per list (its current head) — pop the smallest, push that list\'s next.',
+  stageKind:'array', init:{arr:[]},
+  code:`def merge_k_lists(lists):
+    heap = [(lst[0], i, 0) for i, lst in enumerate(lists) if lst]
+    heapq.heapify(heap)
+    res = []
+    while heap:
+        val, i, j = heapq.heappop(heap)
+        res.append(val)
+        if j + 1 < len(lists[i]):
+            heapq.heappush(heap, (lists[i][j+1], i, j+1))
+    return res`,
+  steps:[
+    {line:3, vars:{lists:'[[1,4,5],[1,3,4],[2,6]]'}, note:'Seed the heap with each list\'s head (value, list-index, elem-index).', stage:{arr:[1,1,2],highlight:{}}},
+    {line:6, vars:{popped:'(1, L0, 0)'}, note:'Pop the smallest: 1 from list 0.', stage:{arr:[1,1,2],highlight:{0:'found'},extra:'res = [1]'}},
+    {line:9, vars:{push:'(4, L0, 1)'}, note:'List 0\'s next value is 4 → push it.', stage:{arr:[1,2,4],highlight:{2:'cur'},extra:'heap = [1(L1), 2(L2), 4(L0)]'}},
+    {line:6, vars:{popped:'(1, L1, 0)'}, note:'Pop smallest: 1 from list 1.', stage:{arr:[1,2,4],highlight:{0:'found'},extra:'res = [1, 1]'}},
+    {line:9, vars:{push:'(3, L1, 1)'}, note:'List 1\'s next is 3 → push it.', stage:{arr:[2,4,3],highlight:{2:'cur'},extra:'heap = [2(L2), 4(L0), 3(L1)]'}},
+    {line:6, vars:{popped:'(2, L2, 0)'}, note:'Pop smallest: 2 from list 2.', stage:{arr:[2,4,3],highlight:{0:'found'},extra:'res = [1, 1, 2]'}},
+    {line:9, vars:{push:'(6, L2, 1)'}, note:'List 2\'s next is 6 → push it.', stage:{arr:[3,4,6],highlight:{2:'cur'},extra:'heap = [3(L1), 4(L0), 6(L2)]'}},
+    {line:6, vars:{popped:'(3, L1, 1)'}, note:'Pop 3 from list 1 (its last element).', stage:{arr:[3,4,6],highlight:{0:'found'},extra:'res = [1, 1, 2, 3]'}},
+    {line:9, vars:{push:'(4, L1, 2)'}, note:'…this keeps going, one pop-then-push per step, until every list is drained…', stage:{arr:[4,6,4],highlight:{2:'cur'},extra:'heap = [4(L0), 6(L2), 4(L1)]'}},
+    {line:12, vars:{result:'[1,1,2,3,4,4,5,6]'}, note:'Heap empties → return the fully merged, sorted result.', stage:{arr:[],highlight:{}}},
+  ]
+});
+
+QUIZZES['heap'] = [
+  {tag:'Recognition', qt:'Which phrase is the heap signal?', opts:[
+    {t:'"reverse a linked list"',c:0},
+    {t:'"top k / kth largest", "merge k sorted structures", "always grab the current min/max"',c:1},
+    {t:'"all subsets"',c:0},{t:'"valid parentheses"',c:0}],
+    expl:'Anything needing repeated access to a running min/max — especially across k sources — is a heap.'},
+  {tag:'Kth Largest', qt:'Why use a MIN-heap (not a max-heap) to find the Kth LARGEST element?', opts:[
+    {t:'Min-heaps are always faster',c:0},
+    {t:'Capping a min-heap at size k keeps exactly the k largest elements seen; its root (the smallest of those k) is precisely the kth largest overall',c:1},
+    {t:'Python only supports min-heaps, so it doesn\'t matter',c:0},{t:'It doesn\'t matter which you pick',c:0}],
+    expl:'A max-heap of everything would also work but costs more; a size-capped min-heap does O(n log k) instead of O(n log n) and directly exposes the answer at the root.'},
+  {tag:'Merge K Lists', qt:'Why does the heap only ever hold k elements (one per list), not all n elements?', opts:[
+    {t:'It\'s a fixed limitation of heapq',c:0},
+    {t:'Only the CURRENT head of each list can possibly be the next-smallest overall — pushing whole lists in advance would be wasted work and space',c:1},
+    {t:'It\'s a bug, it should hold everything',c:0},{t:'Because k is always ≤ 2',c:0}],
+    expl:'Each list is already sorted, so its unrevealed elements can never be smaller than its current head — only heads are ever candidates for "next smallest," which is what keeps this O(n log k) instead of O(n log n).'},
+];
+
+/* ---------- 09 Backtracking ---------- */
+PROBLEMS.push({
+  id:'subsets', pattern:'backtracking', title:'Subsets', difficulty:'Medium', tag:'include / exclude',
+  big:'O(n·2ⁿ) · O(n)',
+  prompt:'Return all possible subsets of <code class="k">[1,2,3]</code>.',
+  insight:'Every recursive call records its current path as a valid subset — the recursion IS the answer, not a filter on it.',
+  stageKind:'recursion',
+  code:`def subsets(nums):
+    res = []
+    path = []
+    def backtrack(start):
+        res.append(path[:])
+        for i in range(start, len(nums)):
+            path.append(nums[i])
+            backtrack(i + 1)
+            path.pop()
+    backtrack(0)
+    return res`,
+  steps:[
+    {line:5, vars:{path:'[]'}, note:'backtrack(start=0): record the current (empty) path as a valid subset.', stage:{path:[],side:{label:'subsets found:',items:['[]']}}},
+    {line:7, vars:{i:0,'nums[i]':1}, note:'Try including nums[0]=1.', stage:{path:[{text:'1',cls:'cur'}],side:{label:'subsets found:',items:['[]']}}},
+    {line:5, vars:{path:'[1]'}, note:'backtrack(start=1): record [1].', stage:{path:[{text:'1',cls:'rec'}],side:{label:'subsets found:',items:['[]','[1]']}}},
+    {line:7, vars:{i:1,'nums[i]':2}, note:'Try including nums[1]=2.', stage:{path:[{text:'1',cls:'rec'},{text:'2',cls:'cur'}],side:{label:'subsets found:',items:['[]','[1]']}}},
+    {line:5, vars:{path:'[1,2]'}, note:'record [1, 2].', stage:{path:[{text:'1',cls:'rec'},{text:'2',cls:'rec'}],side:{label:'subsets found:',items:['[]','[1]','[1,2]']}}},
+    {line:7, vars:{i:2,'nums[i]':3}, note:'Try including nums[2]=3 — deepest branch on this path.', stage:{path:[{text:'1',cls:'rec'},{text:'2',cls:'rec'},{text:'3',cls:'cur'}],side:{label:'subsets found:',items:['[]','[1]','[1,2]']}}},
+    {line:5, vars:{path:'[1,2,3]'}, note:'record [1, 2, 3].', stage:{path:[{text:'1',cls:'rec'},{text:'2',cls:'rec'},{text:'3',cls:'rec'}],side:{label:'subsets found:',items:['[]','[1]','[1,2]','[1,2,3]']}}},
+    {line:9, vars:{}, note:'No elements left after index 2 → backtrack: pop 3, then pop 2. Back to path=[1].', stage:{path:[{text:'1',cls:'rec'}],side:{label:'subsets found:',items:['[]','[1]','[1,2]','[1,2,3]']}}},
+    {line:7, vars:{i:2,'nums[i]':3}, note:'Loop continues in backtrack(start=1): try nums[2]=3 instead of 2.', stage:{path:[{text:'1',cls:'rec'},{text:'3',cls:'cur'}],side:{label:'subsets found:',items:['[]','[1]','[1,2]','[1,2,3]']}}},
+    {line:5, vars:{path:'[1,3]'}, note:'record [1, 3].', stage:{path:[{text:'1',cls:'rec'},{text:'3',cls:'rec'}],side:{label:'subsets found:',items:['[]','[1]','[1,2]','[1,2,3]','[1,3]']}}},
+    {line:9, vars:{}, note:'Backtrack all the way to path=[]. Loop moves to nums[1]=2 at the TOP level (the "exclude 1" branches).', stage:{path:[{text:'2',cls:'cur'}],side:{label:'subsets found:',items:['[]','[1]','[1,2]','[1,2,3]','[1,3]']}}},
+    {line:5, vars:{path:'[2]'}, note:'record [2]. Then similarly: add 3 → record [2,3]; backtrack; try nums[2]=3 alone → record [3].', stage:{path:[{text:'3',cls:'cur'}],side:{label:'subsets found:',items:['[]','[1]','[1,2]','[1,2,3]','[1,3]','[2]','[2,3]']}}},
+    {line:11, vars:{result:'8 subsets'}, note:'All 2³=8 subsets recorded. Return the full list.', stage:{path:[],side:{label:'subsets found:',items:['[]','[1]','[1,2]','[1,2,3]','[1,3]','[2]','[2,3]','[3]']}}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'combination-sum', pattern:'backtracking', title:'Combination Sum', difficulty:'Medium', tag:'reuse allowed, prune on overshoot',
+  big:'O(2ⁿ) worst-case · O(target)',
+  prompt:'Find all combinations of <code class="k">[2,3,6,7]</code> summing to target=7. Numbers may repeat.',
+  insight:'Recurse with the SAME start index (reuse allowed). remain==0 records a hit; remain<0 prunes immediately.',
+  stageKind:'recursion',
+  code:`def combination_sum(candidates, target):
+    res, path = [], []
+    def backtrack(start, remain):
+        if remain == 0:
+            res.append(path[:])
+            return
+        if remain < 0:
+            return
+        for i in range(start, len(candidates)):
+            path.append(candidates[i])
+            backtrack(i, remain - candidates[i])
+            path.pop()
+    backtrack(0, target)
+    return res`,
+  steps:[
+    {line:2, vars:{candidates:'[2,3,6,7]',target:7}, note:'Build a path, subtracting each pick from what remains. Reuse is allowed — recurse with the SAME index i, not i+1.', stage:{path:[],side:{label:'found:',items:[]}}},
+    {line:10, vars:{pick:2,remain:5}, note:'Add 2 → path=[2], remain=7−2=5.', stage:{path:[{text:'2',cls:'cur'}],side:{label:'found:',items:[]}}},
+    {line:10, vars:{pick:2,remain:3}, note:'Add 2 again (reuse allowed) → path=[2,2], remain=3.', stage:{path:[{text:'2',cls:'rec'},{text:'2',cls:'cur'}],side:{label:'found:',items:[]}}},
+    {line:10, vars:{pick:2,remain:1}, note:'Add 2 again → path=[2,2,2], remain=1.', stage:{path:[{text:'2',cls:'rec'},{text:'2',cls:'rec'},{text:'2',cls:'cur'}],side:{label:'found:',items:[]}}},
+    {line:10, vars:{pick:2,remain:-1}, note:'Add 2 once more → path=[2,2,2,2], remain=7−8=−1.', stage:{path:[{text:'2',cls:'rec'},{text:'2',cls:'rec'},{text:'2',cls:'rec'},{text:'2',cls:'cur'}],side:{label:'found:',items:[]}}},
+    {line:7, vars:{remain:-1}, note:'remain < 0 → overshoot! Prune this branch immediately, no point recursing further.', stage:{path:[{text:'2',cls:'rec'},{text:'2',cls:'rec'},{text:'2',cls:'rec'},{text:'2',cls:'pruned'}],side:{label:'found:',items:[]}}},
+    {line:12, vars:{}, note:'Pop back down to path=[2,2] and try the next candidate instead of a 4th 2.', stage:{path:[{text:'2',cls:'rec'},{text:'2',cls:'rec'}],side:{label:'found:',items:[]}}},
+    {line:10, vars:{pick:3,remain:0}, note:'Add 3 → path=[2,2,3], remain=7−2−2−3=0.', stage:{path:[{text:'2',cls:'rec'},{text:'2',cls:'rec'},{text:'3',cls:'cur'}],side:{label:'found:',items:[]}}},
+    {line:5, vars:{found:'[2,2,3]'}, note:'remain == 0 → valid combination! Record [2, 2, 3].', stage:{path:[{text:'2',cls:'rec'},{text:'2',cls:'rec'},{text:'3',cls:'rec'}],side:{label:'found:',items:['[2,2,3]']}}},
+    {line:12, vars:{}, note:'…backtracking continues, pruning every other branch starting with 2 or 3 — none else sums exactly to 7…', stage:{path:[],side:{label:'found:',items:['[2,2,3]']}}},
+    {line:10, vars:{pick:7,remain:0}, note:'Eventually tries starting fresh with 7 alone → path=[7], remain=7−7=0.', stage:{path:[{text:'7',cls:'cur'}],side:{label:'found:',items:['[2,2,3]']}}},
+    {line:5, vars:{found:'[7]'}, note:'remain == 0 → another valid combination! Record [7].', stage:{path:[{text:'7',cls:'rec'}],side:{label:'found:',items:['[2,2,3]','[7]']}}},
+    {line:13, vars:{result:'[[2,2,3],[7]]'}, note:'All branches explored. Return both combinations found.', stage:{path:[],side:{label:'found:',items:['[2,2,3]','[7]']}}},
+  ]
+});
+
+QUIZZES['backtracking'] = [
+  {tag:'Recognition', qt:'Which phrase signals backtracking?', opts:[
+    {t:'"shortest path between two nodes"',c:0},
+    {t:'"all subsets / permutations / combinations", "generate every valid arrangement"',c:1},
+    {t:'"kth largest"',c:0},{t:'"max profit"',c:0}],
+    expl:'Backtracking systematically builds partial solutions and undoes ("backtracks") a choice to try the next one — the natural fit for "generate all valid X."'},
+  {tag:'Subsets', qt:'In Subsets, why is `res.append(path[:])` called at the START of every recursive call, not just at "leaf" calls?', opts:[
+    {t:'It\'s a bug — it should only be at leaves',c:0},
+    {t:'Every partial path (including the empty one and every prefix) is itself a valid subset — there\'s no "leaf-only" restriction like in Combination Sum',c:1},
+    {t:'To make the function slower on purpose',c:0},{t:'Because Python requires it',c:0}],
+    expl:'Subsets has no target sum to satisfy — every node in the recursion tree, at every depth, represents one more valid subset.'},
+  {tag:'Combination Sum & the [:] copy', qt:'Why `path[:]` (a copy) instead of just `path` when appending to res?', opts:[
+    {t:'path[:] is faster',c:0},
+    {t:'path is the SAME mutable list object throughout the recursion — appending the reference itself would mean every recorded "answer" changes as path keeps mutating later',c:1},
+    {t:'It converts the list to a tuple',c:0},{t:'It\'s unnecessary, just defensive style',c:0}],
+    expl:'Without the copy, every entry in res would point to the one shared path list — by the time recursion finishes, every recorded answer would show the SAME (final, usually empty) state.'},
+];
+
+/* ---------- 10 Graphs ---------- */
+PROBLEMS.push({
+  id:'number-of-islands', pattern:'graphs', title:'Number of Islands', difficulty:'Medium', tag:'grid DFS/BFS flood fill',
+  big:'O(rows·cols) · O(rows·cols)',
+  prompt:'Count islands ("1"=land, "0"=water, 4-directionally connected) in a grid.',
+  insight:'Scan every cell; each unvisited land cell starts a NEW island — flood-fill marks its whole connected blob visited.',
+  stageKind:'grid',
+  init:{grid:[['1','1','0','0'],['1','1','0','0'],['0','0','1','0'],['0','0','0','1']]},
+  code:`def num_islands(grid):
+    rows, cols = len(grid), len(grid[0])
+    def sink(r, c):
+        if 0 <= r < rows and 0 <= c < cols and grid[r][c] == '1':
+            grid[r][c] = '0'
+            sink(r+1, c); sink(r-1, c); sink(r, c+1); sink(r, c-1)
+    count = 0
+    for r in range(rows):
+        for c in range(cols):
+            if grid[r][c] == '1':
+                count += 1
+                sink(r, c)
+    return count`,
+  steps:[
+    {line:2, vars:{rows:4,cols:4,count:0}, note:'Scan every cell; each unvisited land cell (\'1\') starts flooding a new island.', stage:{grid:[['1','1','0','0'],['1','1','0','0'],['0','0','1','0'],['0','0','0','1']],cellClass:{}}},
+    {line:11, vars:{r:0,c:0,count:1}, note:'(0,0) is land, unvisited → NEW island! count=1. Flood-fill marks everything connected to it.', stage:{current:[0,0],grid:[['1','1','0','0'],['1','1','0','0'],['0','0','1','0'],['0','0','0','1']],cellClass:{'0,0':'land'}}},
+    {line:5, vars:{visiting:'(0,0)'}, note:'sink(0,0): mark visited, then recurse into all 4 neighbors.', stage:{current:[0,0],grid:[['1','1','0','0'],['1','1','0','0'],['0','0','1','0'],['0','0','0','1']],cellClass:{'0,0':'visited'}}},
+    {line:6, vars:{visiting:'(1,0)'}, note:'Neighbor below, (1,0), is also \'1\' → sink it too.', stage:{current:[1,0],grid:[['1','1','0','0'],['1','1','0','0'],['0','0','1','0'],['0','0','0','1']],cellClass:{'0,0':'visited','1,0':'visited'}}},
+    {line:6, vars:{visiting:'(1,1)'}, note:'From (1,0), neighbor (1,1) is \'1\' → sink it.', stage:{current:[1,1],grid:[['1','1','0','0'],['1','1','0','0'],['0','0','1','0'],['0','0','0','1']],cellClass:{'0,0':'visited','1,0':'visited','1,1':'visited'}}},
+    {line:6, vars:{visiting:'(0,1)'}, note:'From (1,1), neighbor (0,1) is \'1\' → sink it. All 4 cells of island 1 are now visited.', stage:{current:[0,1],grid:[['1','1','0','0'],['1','1','0','0'],['0','0','1','0'],['0','0','0','1']],cellClass:{'0,0':'visited','1,0':'visited','1,1':'visited','0,1':'visited'}}},
+    {line:11, vars:{r:2,c:2,count:2}, note:'Scan resumes past the visited island. (2,2) is land, unvisited → island 2! It has no land neighbors, so sink visits just this one cell.', stage:{current:[2,2],grid:[['1','1','0','0'],['1','1','0','0'],['0','0','1','0'],['0','0','0','1']],cellClass:{'0,0':'visited','1,0':'visited','1,1':'visited','0,1':'visited','2,2':'visited'}}},
+    {line:11, vars:{r:3,c:3,count:3}, note:'(3,3) is land, unvisited → island 3! Again just one isolated cell.', stage:{current:[3,3],grid:[['1','1','0','0'],['1','1','0','0'],['0','0','1','0'],['0','0','0','1']],cellClass:{'0,0':'visited','1,0':'visited','1,1':'visited','0,1':'visited','2,2':'visited','3,3':'visited'}}},
+    {line:13, vars:{count:3}, note:'Scan complete. Return count = 3.', stage:{grid:[['1','1','0','0'],['1','1','0','0'],['0','0','1','0'],['0','0','0','1']],cellClass:{'0,0':'visited','1,0':'visited','1,1':'visited','0,1':'visited','2,2':'visited','3,3':'visited'}}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'course-schedule', pattern:'graphs', title:'Course Schedule', difficulty:'Medium', tag:'cycle detection via DFS coloring',
+  big:'O(V+E) · O(V+E)',
+  prompt:'4 courses, prerequisites [[1,0],[2,0],[3,1],[3,2]] (edge b→a means "b before a"). Can you finish all courses?',
+  insight:'3-color DFS: a course still on the CURRENT recursion stack when revisited means a cycle — impossible to schedule.',
+  stageKind:'graph',
+  init:{layout:{w:300,h:140,nodes:[{id:'n0',x:50,y:70,val:0},{id:'n1',x:150,y:25,val:1},{id:'n2',x:150,y:115,val:2},{id:'n3',x:250,y:70,val:3}],
+    edges:[['n0','n1'],['n0','n2'],['n1','n3'],['n2','n3']]}},
+  code:`def can_finish(num_courses, prereqs):
+    graph = defaultdict(list)
+    for a, b in prereqs:
+        graph[b].append(a)
+    state = [0] * num_courses   # 0=unvisited, 1=visiting, 2=done
+    def has_cycle(course):
+        if state[course] == 1: return True
+        if state[course] == 2: return False
+        state[course] = 1
+        for nxt in graph[course]:
+            if has_cycle(nxt): return True
+        state[course] = 2
+        return False
+    return not any(has_cycle(c) for c in range(num_courses))`,
+  steps:[
+    {line:5, vars:{state:'[0,0,0,0]'}, note:'graph: 0→[1,2], 1→[3], 2→[3]. state: 0=unvisited, 1=visiting (on stack), 2=done.', stage:{}},
+    {line:9, vars:{course:0}, note:'DFS from course 0 → mark it VISITING. Revisiting a VISITING node later would mean a cycle.', stage:{current:'n0',visiting:['n0']}},
+    {line:11, vars:{nxt:1}, note:'Visit neighbor 1 → mark it VISITING too.', stage:{current:'n1',visiting:['n0','n1']}},
+    {line:11, vars:{nxt:3}, note:'From 1, visit neighbor 3 → mark VISITING.', stage:{current:'n3',visiting:['n0','n1','n3']}},
+    {line:12, vars:{course:3}, note:'3 has no neighbors → mark it DONE (fully explored, safe).', stage:{visited:['n3'],visiting:['n0','n1']}},
+    {line:12, vars:{course:1}, note:'Back at 1: no more neighbors → mark 1 DONE too.', stage:{visited:['n3','n1'],visiting:['n0']}},
+    {line:11, vars:{nxt:2}, note:'Back at 0, visit neighbor 2 → mark VISITING.', stage:{current:'n2',visited:['n3','n1'],visiting:['n0','n2']}},
+    {line:7, vars:{course:3,'state[3]':2}, note:'From 2, visit neighbor 3 — but state[3] is already DONE, not VISITING → safe, return immediately (no cycle here).', stage:{current:'n3',visited:['n3','n1'],visiting:['n0','n2']}},
+    {line:12, vars:{course:2}, note:'Back at 2: mark DONE.', stage:{visited:['n3','n1','n2'],visiting:['n0']}},
+    {line:12, vars:{course:0}, note:'Back at 0: mark DONE. No VISITING node was ever revisited → no cycle anywhere.', stage:{visited:['n3','n1','n2','n0']}},
+    {line:14, vars:{result:'True'}, note:'can_finish returns True — all 4 courses are completable, e.g. order 0, 1, 2, 3.', stage:{visited:['n3','n1','n2','n0']}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'union-find', pattern:'graphs', title:'Union-Find (Disjoint Set)', difficulty:'Medium', tag:'the connectivity power tool',
+  big:'O(α(n)) ≈ O(1) per op',
+  prompt:'Support union(a,b) and "are a and b connected?" queries efficiently across many operations.',
+  insight:'Each node points toward a root; path compression flattens chains so future find() calls are nearly O(1).',
+  stageKind:'graph',
+  init:{layout:{w:360,h:120,nodes:[{id:'n0',x:30,y:60,val:0},{id:'n1',x:90,y:60,val:1},{id:'n2',x:150,y:60,val:2},{id:'n3',x:210,y:60,val:3},{id:'n4',x:270,y:60,val:4},{id:'n5',x:330,y:60,val:5}],
+    edges:[]}},
+  code:`class UnionFind:
+    def __init__(self, n):
+        self.parent = list(range(n))
+    def find(self, x):
+        if self.parent[x] != x:
+            self.parent[x] = self.find(self.parent[x])   # path compression
+        return self.parent[x]
+    def union(self, a, b):
+        ra, rb = self.find(a), self.find(b)
+        if ra == rb: return False
+        self.parent[ra] = rb
+        return True`,
+  steps:[
+    {line:3, vars:{parent:'[0,1,2,3,4,5]'}, note:'Each node starts as its own parent — 6 separate components.', stage:{edges:[]}},
+    {line:11, vars:{op:'union(0,1)'}, note:'find(0)=0, find(1)=1 — different roots. parent[0] = 1.', stage:{edges:[['n0','n1',true]]}},
+    {line:11, vars:{op:'union(1,2)'}, note:'find(1)=1, find(2)=2 — different. parent[1] = 2.', stage:{edges:[['n0','n1'],['n1','n2',true]]}},
+    {line:11, vars:{op:'union(3,4)'}, note:'A separate component: parent[3] = 4.', stage:{edges:[['n0','n1'],['n1','n2'],['n3','n4',true]]}},
+    {line:6, vars:{op:'find(0)',path:'0 → 1 → 2'}, note:'find(0) walks the chain 0→1→2 to reach the root.', stage:{current:'n0',edges:[['n0','n1'],['n1','n2'],['n3','n4']]}},
+    {line:6, vars:{result:'find(0)=2'}, note:'PATH COMPRESSION rewires every node on that path straight to the root: parent[0]=2 directly. Future find(0) calls are now instant.', stage:{edges:[['n0','n2',true],['n1','n2'],['n3','n4']]}},
+    {line:11, vars:{op:'union(2,4)'}, note:'find(2)=2, find(4)=4 — different roots → merge the two components: parent[2] = 4.', stage:{edges:[['n0','n2'],['n1','n2'],['n2','n4',true],['n3','n4']]}},
+    {line:6, vars:{op:'find(0) & find(4)'}, note:'find(0): 0→2→4 (compresses to parent[0]=4 directly). find(4)=4. Both roots are 4 → CONNECTED!', stage:{edges:[['n0','n4',true],['n1','n2'],['n2','n4'],['n3','n4']]}},
+    {line:9, vars:{'connected(0,4)':'True'}, note:'0 and 4 share the same root, even though they were never directly unioned — that\'s the whole point of union-find.', stage:{edges:[['n0','n4'],['n1','n2'],['n2','n4'],['n3','n4']]}},
+  ]
+});
+
+QUIZZES['graphs'] = [
+  {tag:'Recognition', qt:'Which phrase points to graphs, not trees?', opts:[
+    {t:'"validate a tree property"',c:0},
+    {t:'"grid regions / dependencies between tasks / are these two things connected?"',c:1},
+    {t:'"reverse a linked list"',c:0},{t:'"top k frequent"',c:0}],
+    expl:'Grids, dependency chains, and connectivity queries are graph problems — trees are just graphs with no cycles and exactly one path between any two nodes.'},
+  {tag:'Number of Islands', qt:'Why mark a land cell as \'0\' (visited) the moment sink() enters it, before recursing into neighbors?', opts:[
+    {t:'It doesn\'t matter when you mark it',c:0},
+    {t:'Without marking it first, the 4 recursive calls could recurse back into the same cell forever — infinite recursion',c:1},
+    {t:'It saves memory only',c:0},{t:'To make the answer wrong on purpose',c:0}],
+    expl:'sink(r,c) calls sink on all 4 neighbors, one of which leads right back to (r,c) unless it\'s already been flipped to \'0\' — marking-before-recursing is what prevents infinite flood-fill.'},
+  {tag:'Course Schedule', qt:'Why THREE states (unvisited/visiting/done) instead of just a simple visited set?', opts:[
+    {t:'A plain visited set can\'t distinguish "currently on the recursion stack" (a real cycle) from "already fully explored, safely, earlier" (not a cycle)',c:1},
+    {t:'Three states are always required for DFS',c:0},{t:'It\'s purely a style choice',c:0},{t:'To make the code run faster',c:0}],
+    expl:'Revisiting a DONE node is fine (it was explored via a different path and found safe); revisiting a VISITING node means you\'ve looped back onto your own current path — that\'s the actual cycle.'},
+  {tag:'Union-Find', qt:'What does path compression actually buy you?', opts:[
+    {t:'It makes union() merge the wrong components on purpose',c:0},
+    {t:'It flattens long parent chains so future find() calls on those nodes become close to O(1) instead of O(chain length)',c:1},
+    {t:'It has no effect on performance',c:0},{t:'It undoes previous unions',c:0}],
+    expl:'Without compression, chains of unions can degrade find() to O(n). Compression rewires every visited node straight to the root during each find(), amortizing to nearly O(1) per operation.'},
+];
+
+/* ---------- 11 Dynamic Programming ---------- */
+PROBLEMS.push({
+  id:'climbing-stairs', pattern:'dp', title:'Climbing Stairs', difficulty:'Easy', tag:'Fibonacci in disguise',
+  big:'O(n) · O(1)',
+  prompt:'n=5 steps; each move is 1 or 2 steps. How many distinct ways to the top?',
+  insight:'dp[i] = dp[i-1] + dp[i-2] — the last move was either a single step or a double step.',
+  stageKind:'array', init:{arr:[0,0,0,0,0,0]},
+  code:`def climb_stairs(n):
+    if n <= 2: return n
+    dp = [0]*(n+1)
+    dp[1], dp[2] = 1, 2
+    for i in range(3, n+1):
+        dp[i] = dp[i-1] + dp[i-2]
+    return dp[n]`,
+  steps:[
+    {line:4, vars:{n:5,dp:'[_,1,2,_,_,_]'}, note:'Base cases: 1 way to climb 1 step; 2 ways for 2 steps (1+1, or 2).', stage:{arr:[0,1,2,0,0,0],highlight:{1:'found',2:'found'}}},
+    {line:6, vars:{i:3}, note:'dp[3] = dp[2]+dp[1] = 2+1 = 3 (last move was a single step from i-1, OR a double from i-2).', stage:{arr:[0,1,2,3,0,0],highlight:{3:'cur',2:'found',1:'found'}}},
+    {line:6, vars:{i:4}, note:'dp[4] = dp[3]+dp[2] = 3+2 = 5.', stage:{arr:[0,1,2,3,5,0],highlight:{4:'cur',3:'found',2:'found'}}},
+    {line:6, vars:{i:5}, note:'dp[5] = dp[4]+dp[3] = 5+3 = 8.', stage:{arr:[0,1,2,3,5,8],highlight:{5:'cur',4:'found',3:'found'}}},
+    {line:7, vars:{result:8}, note:'Return dp[5] = 8 distinct ways.', stage:{arr:[0,1,2,3,5,8],highlight:{5:'found'}}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'house-robber', pattern:'dp', title:'House Robber', difficulty:'Medium', tag:'take-or-skip DP',
+  big:'O(n) · O(1)',
+  prompt:'Rob houses <code class="k">[2,7,9,3,1]</code> without robbing two adjacent ones. Maximize the take.',
+  insight:'At each house: rob it (skip.next + val) or skip it (keep best so far) — carry only the last 2 answers.',
+  stageKind:'array', init:{arr:[2,7,9,3,1]},
+  code:`def rob(nums):
+    prev, curr = 0, 0
+    for x in nums:
+        prev, curr = curr, max(curr, prev + x)
+    return curr`,
+  steps:[
+    {line:2, vars:{prev:0,curr:0}, note:'prev = best up to 2 houses ago, curr = best up to 1 house ago. No full array needed.', stage:{highlight:{}}},
+    {line:4, vars:{x:2}, note:'x=2: rob it (0+2=2) vs skip (curr=0) → rob wins.', stage:{pointers:[{idx:0,label:'x'}],highlight:{0:'cur'},extra:'prev=0, curr=2'}},
+    {line:4, vars:{x:7}, note:'x=7: rob it (prev=0+7=7) vs skip (curr=2) → rob wins.', stage:{pointers:[{idx:1,label:'x'}],highlight:{1:'cur'},extra:'prev=2, curr=7'}},
+    {line:4, vars:{x:9}, note:'x=9: rob it (prev=2+9=11) vs skip (curr=7) → rob wins.', stage:{pointers:[{idx:2,label:'x'}],highlight:{2:'cur'},extra:'prev=7, curr=11'}},
+    {line:4, vars:{x:3}, note:'x=3: rob it (prev=7+3=10) vs skip (curr=11) → SKIP wins this time, stays 11.', stage:{pointers:[{idx:3,label:'x'}],highlight:{3:'discard'},extra:'prev=11, curr=11'}},
+    {line:4, vars:{x:1}, note:'x=1: rob it (prev=11+1=12) vs skip (curr=11) → rob wins.', stage:{pointers:[{idx:4,label:'x'}],highlight:{4:'cur'},extra:'prev=11, curr=12'}},
+    {line:5, vars:{result:12}, note:'Return curr = 12 (optimal: rob houses at index 0, 2, 4 → 2+9+1=12).', stage:{highlight:{0:'found',2:'found',4:'found'}}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'coin-change', pattern:'dp', title:'Coin Change', difficulty:'Medium', tag:'unbounded knapsack, min count',
+  big:'O(amount·coins) · O(amount)',
+  prompt:'Coins <code class="k">[1,3,4]</code>, amount=6. Fewest coins to make exactly 6 (coins reusable).',
+  insight:'dp[a] = min coins for amount a. For each a, try every coin: dp[a] = min(dp[a], dp[a-coin]+1).',
+  stageKind:'array', init:{arr:[0,'∞','∞','∞','∞','∞','∞']},
+  code:`def coin_change(coins, amount):
+    dp = [0] + [float('inf')] * amount
+    for a in range(1, amount + 1):
+        for c in coins:
+            if c <= a:
+                dp[a] = min(dp[a], dp[a-c] + 1)
+    return dp[amount] if dp[amount] != float('inf') else -1`,
+  steps:[
+    {line:2, vars:{amount:6}, note:'dp[0]=0 (base case: 0 coins for amount 0). Everything else starts at infinity (unreachable yet).', stage:{arr:[0,'∞','∞','∞','∞','∞','∞'],highlight:{}}},
+    {line:6, vars:{a:1,c:1}, note:'a=1: coin 1 fits → dp[1] = dp[0]+1 = 1.', stage:{arr:[0,1,'∞','∞','∞','∞','∞'],highlight:{1:'cur',0:'found'}}},
+    {line:6, vars:{a:2,c:1}, note:'a=2: only coin 1 fits. dp[2] = dp[1]+1 = 2.', stage:{arr:[0,1,2,'∞','∞','∞','∞'],highlight:{2:'cur',1:'found'}}},
+    {line:6, vars:{a:3,c:3}, note:'a=3: coin 3 fits! dp[3] = min(dp[2]+1=3, dp[0]+1=1) = 1 — one coin beats three 1s.', stage:{arr:[0,1,2,1,'∞','∞','∞'],highlight:{3:'cur',0:'found'}}},
+    {line:6, vars:{a:4,c:4}, note:'a=4: coin 4 fits! dp[4] = min(dp[3]+1=2, dp[0]+1=1) = 1.', stage:{arr:[0,1,2,1,1,'∞','∞'],highlight:{4:'cur',0:'found'}}},
+    {line:6, vars:{a:5}, note:'a=5: best over all 3 coins is dp[4]+1 = 2 (or dp[1]+1=2, tied). dp[5]=2.', stage:{arr:[0,1,2,1,1,2,'∞'],highlight:{5:'cur',4:'found'}}},
+    {line:6, vars:{a:6,c:3}, note:'a=6: coin 3 → dp[3]+1 = 1+1 = 2. (coin1→dp[5]+1=3, coin4→dp[2]+1=3 — both worse.) dp[6]=2.', stage:{arr:[0,1,2,1,1,2,2],highlight:{6:'cur',3:'found'}}},
+    {line:8, vars:{result:2}, note:'Return dp[6] = 2 (e.g. two 3-coins: 3+3=6).', stage:{arr:[0,1,2,1,1,2,2],highlight:{6:'found'}}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'lis', pattern:'dp', title:'Longest Increasing Subsequence', difficulty:'Medium', tag:'O(n²) DP, O(n log n) with bisect',
+  big:'O(n²) · O(n)',
+  prompt:'Longest strictly increasing subsequence of <code class="k">[10,9,2,5,3,7,101,18]</code>.',
+  insight:'dp[i] = length of the LIS ending exactly at i. Look back at every j<i with a smaller value.',
+  stageKind:'array', init:{arr:[10,9,2,5,3,7,101,18]},
+  code:`def length_of_lis(nums):
+    dp = [1] * len(nums)
+    for i in range(len(nums)):
+        for j in range(i):
+            if nums[j] < nums[i]:
+                dp[i] = max(dp[i], dp[j] + 1)
+    return max(dp)`,
+  steps:[
+    {line:2, vars:{dp:'[1,1,1,1,1,1,1,1]'}, note:'Every element is a subsequence of length 1 by itself — that\'s the starting floor.', stage:{highlight:{}}},
+    {line:6, vars:{i:3,'nums[i]':5}, note:'i=3 (value 5): nums[2]=2 < 5 → dp[3]=dp[2]+1=2. (10 and 9 aren\'t smaller than 5, skip.)', stage:{pointers:[{idx:3,label:'i'}],highlight:{3:'cur',2:'found'},extra:'dp = [1,1,1,2,1,1,1,1]'}},
+    {line:6, vars:{i:4,'nums[i]':3}, note:'i=4 (value 3): nums[2]=2 < 3 → dp[4]=dp[2]+1=2. (5 isn\'t smaller, skip.)', stage:{pointers:[{idx:4,label:'i'}],highlight:{4:'cur',2:'found'},extra:'dp = [1,1,1,2,2,1,1,1]'}},
+    {line:6, vars:{i:5,'nums[i]':7}, note:'i=5 (value 7): 2, 5, 3 are all < 7. Best chain uses dp[3]+1=3 (the chain 2→5→7).', stage:{pointers:[{idx:5,label:'i'}],highlight:{5:'cur',3:'found'},extra:'dp = [1,1,1,2,2,3,1,1]'}},
+    {line:6, vars:{i:6,'nums[i]':101}, note:'i=6 (value 101): everything before is smaller! Best predecessor is dp[5]=3 → dp[6]=4 (2→5→7→101).', stage:{pointers:[{idx:6,label:'i'}],highlight:{6:'cur',5:'found'},extra:'dp = [1,1,1,2,2,3,4,1]'}},
+    {line:6, vars:{i:7,'nums[i]':18}, note:'i=7 (value 18): best predecessor is dp[5]=3 (101 isn\'t < 18, so it can\'t extend) → dp[7]=4.', stage:{pointers:[{idx:7,label:'i'}],highlight:{7:'cur',5:'found'},extra:'dp = [1,1,1,2,2,3,4,4]'}},
+    {line:7, vars:{result:4}, note:'Return max(dp) = 4 — e.g. the subsequence [2,3,7,101] or [2,3,7,18].', stage:{highlight:{2:'found',4:'found',5:'found',6:'found'}}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'edit-distance', pattern:'dp', title:'Edit Distance', difficulty:'Hard', tag:'2D string DP, the LCS/regex template',
+  big:'O(m·n) · O(m·n)',
+  prompt:'Min insert/delete/replace ops to turn <code class="k">"horse"</code> into <code class="k">"ros"</code>.',
+  insight:'dp[i][j] = edit distance between the first i chars of word1 and first j of word2. Match → carry the diagonal for free; mismatch → 1 + best of insert/delete/replace.',
+  stageKind:'dpgrid',
+  init:{rowLabels:['','h','o','r','s','e'], colLabels:['','r','o','s'],
+    grid:[[0,1,2,3],[1,null,null,null],[2,null,null,null],[3,null,null,null],[4,null,null,null],[5,null,null,null]]},
+  code:`def edit_distance(w1, w2):
+    m, n = len(w1), len(w2)
+    dp = [[0]*(n+1) for _ in range(m+1)]
+    for i in range(m+1): dp[i][0] = i
+    for j in range(n+1): dp[0][j] = j
+    for i in range(1, m+1):
+        for j in range(1, n+1):
+            if w1[i-1] == w2[j-1]:
+                dp[i][j] = dp[i-1][j-1]
+            else:
+                dp[i][j] = 1 + min(dp[i][j-1], dp[i-1][j], dp[i-1][j-1])
+    return dp[m][n]`,
+  steps:[
+    {line:5, vars:{}, note:'Row 0 / col 0 = cost of turning "" into a prefix — pure inserts or deletes. Everything else fills in from here.', stage:{grid:[[0,1,2,3],[1,null,null,null],[2,null,null,null],[3,null,null,null],[4,null,null,null],[5,null,null,null]]}},
+    {line:10, vars:{i:1,j:1,'w1[0]':'h','w2[0]':'r'}, note:'"h" vs "r": mismatch → 1 + min(left=1, up=1, diag=0) = 1.', stage:{current:[1,1],cellClass:{'1,0':'dep','0,1':'dep','0,0':'dep'},grid:[[0,1,2,3],[1,1,null,null],[2,null,null,null],[3,null,null,null],[4,null,null,null],[5,null,null,null]]}},
+    {line:10, vars:{i:1,j:2,'w1[0]':'h','w2[1]':'o'}, note:'"h" vs "o": mismatch → 1 + min(1,2,1) = 2.', stage:{current:[1,2],grid:[[0,1,2,3],[1,1,2,null],[2,null,null,null],[3,null,null,null],[4,null,null,null],[5,null,null,null]]}},
+    {line:10, vars:{i:1,j:3,'w1[0]':'h','w2[2]':'s'}, note:'"h" vs "s": mismatch → dp[1][3]=3. Row 1 complete: [1,1,2,3].', stage:{current:[1,3],grid:[[0,1,2,3],[1,1,2,3],[2,null,null,null],[3,null,null,null],[4,null,null,null],[5,null,null,null]]}},
+    {line:10, vars:{i:2,j:1,'w1[1]':'o','w2[0]':'r'}, note:'"o" vs "r": mismatch → dp[2][1] = 2.', stage:{current:[2,1],grid:[[0,1,2,3],[1,1,2,3],[2,2,null,null],[3,null,null,null],[4,null,null,null],[5,null,null,null]]}},
+    {line:8, vars:{i:2,j:2,'w1[1]':'o','w2[1]':'o'}, note:'"o" vs "o": MATCH → carry the diagonal for free! dp[2][2] = dp[1][1] = 1. No edit needed here.', stage:{current:[2,2],cellClass:{'1,1':'dep'},grid:[[0,1,2,3],[1,1,2,3],[2,2,1,null],[3,null,null,null],[4,null,null,null],[5,null,null,null]]}},
+    {line:10, vars:{i:2,j:3,'w1[1]':'o','w2[2]':'s'}, note:'"o" vs "s": mismatch → dp[2][3]=2. Row 2 complete: [2,2,1,2].', stage:{current:[2,3],grid:[[0,1,2,3],[1,1,2,3],[2,2,1,2],[3,null,null,null],[4,null,null,null],[5,null,null,null]]}},
+    {line:10, vars:{rows:'3, 4'}, note:'…filling continues the same way through rows 3 and 4…', stage:{grid:[[0,1,2,3],[1,1,2,3],[2,2,1,2],[3,2,2,2],[4,3,3,2],[5,null,null,null]]}},
+    {line:10, vars:{i:5,'w1[4]':'e'}, note:'Final row (all of "horse" consumed): dp[5] = [5,4,4,3].', stage:{current:[5,3],grid:[[0,1,2,3],[1,1,2,3],[2,2,1,2],[3,2,2,2],[4,3,3,2],[5,4,4,3]]}},
+    {line:11, vars:{'dp[5][3]':3}, note:'Return dp[5][3] = 3. One optimal path: horse → rorse (replace h→r) → rose (delete r) → ros (delete e).', stage:{current:[5,3],grid:[[0,1,2,3],[1,1,2,3],[2,2,1,2],[3,2,2,2],[4,3,3,2],[5,4,4,3]]}},
+  ]
+});
+
+QUIZZES['dp'] = [
+  {tag:'Recognition', qt:'Which phrase is the DP signal?', opts:[
+    {t:'"return indices of a pair"',c:0},
+    {t:'"max/min/number of ways to…", where subproblems overlap (the same smaller input recurs)',c:1},
+    {t:'"is this a palindrome"',c:0},{t:'"connected components"',c:0}],
+    expl:'DP is for optimization/counting over overlapping subproblems — if brute-force recursion would recompute the same smaller inputs repeatedly, cache them (memo) or build bottom-up (tabulation).'},
+  {tag:'House Robber', qt:'Why does House Robber only need 2 rolling variables instead of a full dp array?', opts:[
+    {t:'It doesn\'t actually work correctly with rolling variables',c:0},
+    {t:'dp[i] only ever depends on dp[i-1] and dp[i-2] — once dp[i] is computed, anything before i-2 is never referenced again',c:1},
+    {t:'Because nums is always short',c:0},{t:'Rolling variables are always used for every DP problem',c:0}],
+    expl:'This is the classic "space-optimized DP" move: when the recurrence only reaches back a fixed constant distance, keep just those values instead of the whole array — O(n) space drops to O(1).'},
+  {tag:'Edit Distance', qt:'Why does a CHARACTER MATCH (w1[i-1]==w2[j-1]) carry the diagonal value with no +1?', opts:[
+    {t:'It\'s an arbitrary rule',c:0},
+    {t:'If the characters already match, no edit is needed at this position — the cost is exactly the cost of solving the smaller subproblem one row and one column back',c:1},
+    {t:'Matches are always free in string algorithms',c:0},{t:'Because dp[i-1][j-1] is always the smallest neighbor',c:0}],
+    expl:'The diagonal dp[i-1][j-1] represents "distance without these two matching characters at all" — since they already agree, that distance doesn\'t grow; only a mismatch forces one of insert/delete/replace (+1).'},
+];
+
+/* ---------- 12 Intervals & Greedy ---------- */
+PROBLEMS.push({
+  id:'merge-intervals', pattern:'intervals-greedy', title:'Merge Intervals', difficulty:'Medium', tag:'sort + sweep',
+  big:'O(n log n) · O(n)',
+  prompt:'Merge all overlapping intervals: <code class="k">[[1,3],[2,6],[8,10],[15,18]]</code>.',
+  insight:'Sort by start time — now overlaps are always adjacent, so one linear sweep is enough.',
+  stageKind:'array', init:{arr:['[1,3]','[2,6]','[8,10]','[15,18]']},
+  code:`def merge(intervals):
+    intervals.sort(key=lambda iv: iv[0])
+    res = [intervals[0]]
+    for start, end in intervals[1:]:
+        if start <= res[-1][1]:
+            res[-1][1] = max(res[-1][1], end)
+        else:
+            res.append([start, end])
+    return res`,
+  steps:[
+    {line:2, vars:{intervals:'[[1,3],[2,6],[8,10],[15,18]]'}, note:'Sort by start time first — overlapping intervals become adjacent.', stage:{highlight:{0:'found'},extra:'res = [[1,3]]'}},
+    {line:5, vars:{start:2,end:6,'res[-1][1]':3}, note:'[2,6]: does it start (2) before the current merged interval ends (3)? Yes → overlap!', stage:{highlight:{1:'cur',0:'found'}}},
+    {line:6, vars:{merged:'[1,6]'}, note:'Extend: res[-1][1] = max(3,6) = 6.', stage:{highlight:{0:'found',1:'found'},extra:'res = [[1,6]]'}},
+    {line:5, vars:{start:8,end:10,'res[-1][1]':6}, note:'[8,10]: starts (8) after the merged interval ends (6) → NO overlap.', stage:{highlight:{2:'cur'}}},
+    {line:9, vars:{}, note:'Start a fresh interval: res.append([8,10]).', stage:{highlight:{2:'found'},extra:'res = [[1,6],[8,10]]'}},
+    {line:5, vars:{start:15,end:18,'res[-1][1]':10}, note:'[15,18]: starts (15) after 10 → no overlap.', stage:{highlight:{3:'cur'}}},
+    {line:9, vars:{}, note:'Append as a new interval.', stage:{highlight:{3:'found'},extra:'res = [[1,6],[8,10],[15,18]]'}},
+    {line:10, vars:{result:'[[1,6],[8,10],[15,18]]'}, note:'Return the merged intervals.', stage:{highlight:{0:'found',1:'found',2:'found',3:'found'}}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'kadane', pattern:'intervals-greedy', title:'Maximum Subarray (Kadane)', difficulty:'Medium', tag:'the greedy/DP classic',
+  big:'O(n) · O(1)',
+  prompt:'Max sum of a contiguous subarray in <code class="k">[-2,1,-3,4,-1,2,1,-5,4]</code>.',
+  insight:'At each element: extend the current run, or abandon it and start fresh here — whichever sum is bigger.',
+  stageKind:'array', init:{arr:[-2,1,-3,4,-1,2,1,-5,4]},
+  code:`def max_subarray(nums):
+    best = curr = nums[0]
+    for x in nums[1:]:
+        curr = max(x, curr + x)
+        best = max(best, curr)
+    return best`,
+  steps:[
+    {line:2, vars:{curr:-2,best:-2}, note:'Start at the first element.', stage:{pointers:[{idx:0,label:'i'}],highlight:{0:'cur'}}},
+    {line:4, vars:{x:1,curr:1,best:1}, note:'x=1: max(1, -2+1=-1) = 1 → starting fresh beats extending a negative run. New best=1.', stage:{pointers:[{idx:1,label:'i'}],highlight:{1:'cur'},extra:'curr=1, best=1'}},
+    {line:4, vars:{x:-3,curr:-2,best:1}, note:'x=-3: max(-3, 1-3=-2) = -2 → extending is still (barely) better than restarting, but the running sum goes negative.', stage:{pointers:[{idx:2,label:'i'}],highlight:{2:'cur'},extra:'curr=-2, best=1'}},
+    {line:4, vars:{x:4,curr:4,best:4}, note:'x=4: max(4, -2+4=2) = 4 → starting fresh here wins outright. New best=4!', stage:{pointers:[{idx:3,label:'i'}],highlight:{3:'cur'},extra:'curr=4, best=4'}},
+    {line:4, vars:{x:2,curr:5,best:5}, note:'…curr keeps extending through -1, then 2… by x=2: curr=5, new best=5.', stage:{pointers:[{idx:5,label:'i'}],highlight:{5:'cur'},extra:'curr=5, best=5'}},
+    {line:4, vars:{x:1,curr:6,best:6}, note:'x=1: curr = 5+1 = 6 → new best=6.', stage:{pointers:[{idx:6,label:'i'}],highlight:{6:'cur'},extra:'curr=6, best=6'}},
+    {line:5, vars:{x:-5,curr:1,best:6}, note:'x=-5: curr drops to 1, but best stays 6 — best only ever grows, never shrinks.', stage:{pointers:[{idx:7,label:'i'}],highlight:{7:'cur'},extra:'curr=1, best=6'}},
+    {line:6, vars:{result:6}, note:'Return best = 6 — the subarray [4, -1, 2, 1].', stage:{highlight:{3:'found',4:'found',5:'found',6:'found'}}},
+  ]
+});
+
+PROBLEMS.push({
+  id:'jump-game', pattern:'intervals-greedy', title:'Jump Game', difficulty:'Medium', tag:'greedy reachability',
+  big:'O(n) · O(1)',
+  prompt:'From <code class="k">nums[i]</code> you can jump up to <code class="k">nums[i]</code> steps. Can you reach the last index? <code class="k">[2,3,1,1,4]</code>.',
+  insight:'Track the furthest index reachable so far. If you ever arrive at an index PAST that, you\'re stuck.',
+  stageKind:'array', init:{arr:[2,3,1,1,4]},
+  code:`def can_jump(nums):
+    reach = 0
+    for i, x in enumerate(nums):
+        if i > reach:
+            return False
+        reach = max(reach, i + x)
+    return True`,
+  steps:[
+    {line:2, vars:{reach:0}, note:'reach = furthest index reachable so far.', stage:{highlight:{}}},
+    {line:5, vars:{i:0,x:2,reach:2}, note:'i=0: 0 ≤ reach(0) ok. reach = max(0, 0+2) = 2 — from index 0 we can get up to index 2.', stage:{pointers:[{idx:0,label:'i'}],highlight:{0:'cur'},extra:'reach=2'}},
+    {line:5, vars:{i:1,x:3,reach:4}, note:'i=1: 1 ≤ reach(2) ok. reach = max(2, 1+3) = 4.', stage:{pointers:[{idx:1,label:'i'}],highlight:{1:'cur'},extra:'reach=4'}},
+    {line:5, vars:{i:2,x:1,reach:4}, note:'i=2: 2 ≤ reach(4) ok. reach = max(4, 2+1) = 4 — no improvement, this jump is short.', stage:{pointers:[{idx:2,label:'i'}],highlight:{2:'cur'},extra:'reach=4'}},
+    {line:5, vars:{i:3,x:1,reach:4}, note:'i=3: 3 ≤ reach(4) ok. reach stays 4.', stage:{pointers:[{idx:3,label:'i'}],highlight:{3:'cur'},extra:'reach=4'}},
+    {line:5, vars:{i:4,x:4,reach:8}, note:'i=4: 4 ≤ reach(4) ok — just barely! reach = max(4, 4+4) = 8.', stage:{pointers:[{idx:4,label:'i'}],highlight:{4:'cur'},extra:'reach=8'}},
+    {line:6, vars:{result:'True'}, note:'Every index was reachable exactly when we arrived at it → we can reach the end.', stage:{highlight:{0:'found',1:'found',2:'found',3:'found',4:'found'}}},
+  ]
+});
+
+QUIZZES['intervals-greedy'] = [
+  {tag:'Recognition', qt:'Which phrase points to intervals/greedy?', opts:[
+    {t:'"overlapping meeting times", "can you reach the end", "max sum of a contiguous run"',c:1},
+    {t:'"kth largest element"',c:0},{t:'"all permutations"',c:0},{t:'"validate a BST"',c:0}],
+    expl:'Interval overlap, reachability, and contiguous-run optimization are the classic sort+sweep / greedy / Kadane signals.'},
+  {tag:'Merge Intervals', qt:'Why must you SORT by start time before sweeping?', opts:[
+    {t:'Sorting isn\'t actually necessary',c:0},
+    {t:'Without sorting, an overlapping pair could be anywhere in the array, forcing an O(n²) all-pairs check; sorting guarantees any overlap is between ADJACENT intervals, enabling one linear pass',c:1},
+    {t:'It reduces memory usage only',c:0},{t:'To satisfy the return type',c:0}],
+    expl:'Sorting is what converts "check every pair for overlap" into "check only the next interval against the last merged one" — that\'s the O(n log n) vs O(n²) difference.'},
+  {tag:'Kadane / Jump Game', qt:'What do Kadane\'s Algorithm and Jump Game have in common structurally?', opts:[
+    {t:'Nothing, they\'re unrelated',c:0},
+    {t:'Both make a locally greedy decision each step (extend-or-restart; update furthest reach) that\'s provably never worse than considering all other options — no backtracking needed',c:1},
+    {t:'Both require sorting first',c:0},{t:'Both are O(n²)',c:0}],
+    expl:'Both are one-pass greedy algorithms: at each position, the locally best choice (keep extending the run / track the furthest reach) is proven to also be globally optimal, so there\'s never a need to reconsider past decisions.'},
+];
+
+mountProblems(PROBLEMS);
+mountQuizzes(QUIZZES);
+
+/* ---------- 13 Drill: pattern-picker flashcards, cheat sheet, time stats ---------- */
+mountPickerCards([
+  {f:'pair / sum / count / "seen before"', b:'Hash map or Counter — O(1) lookups instead of nested loops.'},
+  {f:'sorted array, pair/triplet, palindrome', b:'Two pointers — close in from both ends, or race two indices.'},
+  {f:'longest/shortest sub-array or -string, "at most K"', b:'Sliding window — the window only ever grows or shrinks, never restarts.'},
+  {f:'matching pairs, "next greater/warmer element"', b:'Stack / monotonic stack — LIFO mirrors nesting and lookback exactly.'},
+  {f:'sorted data, or "minimize the max / maximize the min"', b:'Binary search — on the array itself, or on the space of possible answers.'},
+  {f:'reverse / cycle / middle of a list', b:'Linked list + fast & slow pointers (Floyd\'s tortoise and hare).'},
+  {f:'depth / path / level / "validate" on a tree', b:'DFS (recursion) for path & depth work; BFS (queue) for level-by-level.'},
+  {f:'"top k / kth largest", "merge k sorted"', b:'Heap / priority queue — O(log n) access to the running min or max.'},
+  {f:'"all subsets / permutations / combinations"', b:'Backtracking — build a partial solution, recurse, undo, try the next choice.'},
+  {f:'grid regions, dependencies, connectivity', b:'Graph: DFS/BFS flood-fill, topological sort, or union-find.'},
+  {f:'"max/min/number of ways", overlapping subproblems', b:'Dynamic programming — define a state, write the recurrence, cache it.'},
+  {f:'intervals, "can you reach the end", "max sum subarray"', b:'Sort + sweep, or a locally-greedy choice that\'s provably globally optimal.'},
+]);
+
+mountTimeStats([
+  ['0–5 min','orient: read both problems, skim constraints, pick order'],
+  ['~50 min','lock in the easier/medium problem — guaranteed points first'],
+  ['~70 min','hard problem: brute force first (partial credit!), then optimize'],
+  ['~15 min','buffer: re-run tests, fix edges, never leave code unsubmitted'],
+]);
+
+mountCheat([
+  {h:'Complexity ladder', lines:[
+    'O(1) &lt; O(log n) &lt; O(n) &lt; <span>O(n log n)</span> &lt; O(n²) &lt; O(2ⁿ) &lt; O(n!)',
+    'n ≤ 10⁵ → need ≤ <span>O(n log n)</span>',
+    'n ≤ 20 → exponential / backtracking is fine',
+    'n ≤ 500 → O(n²) / O(n³) likely intended',
+  ]},
+  {h:'Data structure ops (avg case)', lines:[
+    'hash map/set: <span>O(1)</span> insert / search / delete',
+    'heap (heapq): <span>O(log n)</span> push/pop, O(1) peek',
+    'sorted list + bisect: O(log n) search, O(n) insert',
+    'balanced BST: O(log n) all ops, degrades to O(n) if skewed',
+  ]},
+  {h:'The 12 patterns', lines:[
+    'Arrays/Hash → Two Ptr → Sliding Window → Stack',
+    'Binary Search → Linked List → Trees → Heap',
+    'Backtracking → Graphs → DP → Intervals/Greedy',
+    'Name the pattern in &lt;2 min → you\'re interview-ready.',
+  ]},
+  {h:'Interview-day rules', lines:[
+    'A working brute force beats an unfinished optimal',
+    'Test the edges yourself: empty, single, all-same, negatives, max size',
+    'If an AI panel is monitored: narrate reasoning, don\'t paste full solutions',
+    'Constraints in the prompt ARE the complexity hint — read them first',
+  ]},
+]);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Nested project with its own git repo — excluded intentionally, not tracked here
+AQUA_USECASE/
+
+# Local runtime/session state — not source
+.claude/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS/editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Secrets — never commit these
+.env
+.env.*
+*.pem
+*.key
